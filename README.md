@@ -36,6 +36,7 @@ the method and try it before anyone decides whether to adopt it. Nothing here ch
 | [Issue forms](../../issues/new/choose) | **Add a term**, **Amend a term**, **Retire a term** and **Add a source**. Issues in this repository change nothing elsewhere. The forms are set up for DTG, as an example |
 | [examples/dtg-keri-test-run](examples/dtg-keri-test-run) | A test of the method on part of the DTG vocabulary (acting for others, and the entity model) and the KERI suite |
 | [pages/_source](pages/_source) | The source of the three pages |
+| [skill/terminology-alignment](skill/terminology-alignment) | A Claude skill that carries out the method, with one script (`ta.py`) for the repeatable parts. [terminology-alignment.zip](skill/terminology-alignment.zip) is the same, packaged for claude.ai |
 
 ## The test run
 
