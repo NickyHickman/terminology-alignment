@@ -48,3 +48,10 @@ Re-extracting needs the source repositories, pinned as in `data/sources.csv`.
 
 If the working group wants to adopt the method, it can move into [`trustoverip/vti-glossary`](https://github.com/trustoverip/vti-glossary)
 by pull request.
+
+## Licence
+
+- **Documents and data** (Markdown, CSV, the map and the SKOS export): [CC BY 4.0](LICENSE).
+- **Scripts** (`*.py`): [Apache 2.0](LICENSE-CODE).
+- **Quotes from sources** in the data files stay under their own licences, which are listed in each run's
+  `data/sources.csv`. They are short, attributed and linked to the source.
