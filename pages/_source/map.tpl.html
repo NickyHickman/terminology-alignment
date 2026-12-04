@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment map: do we understand each other?</title>
+<style>
+{{CSS}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0 0}
+.fig{border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.fig b{display:block;font:300 30px/1.1 var(--disp)}
+.fig span{font-size:12.5px;color:var(--fg2)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.find{counter-reset:f;list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.find li{counter-increment:f;margin:0;display:flex;flex-direction:column}
+.find li h3::before{content:counter(f) ". ";color:var(--fg2)}
+.find li p{font-size:14px}
+.find li .go{margin-top:auto}
+.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--link);text-decoration:underline;text-underline-offset:2px;font:inherit;cursor:pointer;text-align:left}
+.pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:0 0 16px}
+.pick label,.filters label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--fg2)}
+.pick select{min-width:230px;max-width:100%}
+.pick .and{padding-bottom:10px;color:var(--fg2)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.four{grid-template-columns:1fr}}
+.box{border:1.5px solid;border-radius:8px;background:var(--surf);border-color:var(--rule)}
+.box>header{padding:10px 14px;border-bottom:1.5px solid;border-radius:6px 6px 0 0}
+.box>header h3{margin:0;color:inherit}.box>header p{margin:0;font-size:13px}
+.box .count{float:right;font:300 26px/1 var(--disp)}
+.rows{list-style:none;margin:0;padding:0;max-height:440px;overflow:auto}
+.rows li{margin:0;padding:9px 14px;border-bottom:1px solid var(--rule);font-size:14px}
+.rows li:last-child{border-bottom:0}
+.rows .t{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:3px 0 0;font-size:13.5px}
+.rows .t span b{font-weight:400;color:var(--fg2);font-size:12px;display:block}
+.empty{padding:12px 14px;color:var(--fg2);font-size:14px;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 14px}
+.filters select{max-width:210px}
+.filters input{min-width:200px}
+.cc{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.cc{grid-template-columns:1fr}.clist{max-height:240px!important}}
+.clist{list-style:none;margin:0;padding:0;max-height:78vh;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+.clist li{margin:0;border-bottom:1px solid var(--rule)}
+.clist li:last-child{border-bottom:0}
+.clist button{width:100%;text-align:left;border:0;border-radius:0;background:none;padding:9px 12px;min-height:44px;font-weight:400}
+.clist button b{display:block;font-weight:500}
+.clist button span{font-size:12px;color:var(--fg2)}
+.clist button[aria-current=true]{background:var(--btn-bg);color:var(--btn-fg)}
+.clist button[aria-current=true] span{color:inherit}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 18px;margin:8px 0 12px;font-size:14px}
+.facts div b{display:block;font:500 11px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--fg2)}
+.scopehead{font:500 12px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--fg2);margin:18px 0 8px}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.m{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--surf);font-size:14px}
+.m h4{margin:0}
+.m .term{margin:6px 0 0}
+.m .term q{font-weight:600;quotes:none}
+.m dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0;font-size:13.5px}
+.m dt{color:var(--fg2)}.m dd{margin:0}
+.m dd .d{font-weight:600}
+.warn{border:1.5px dashed var(--ar-b);background:var(--ar-f);color:var(--ar-t);border-radius:6px;padding:6px 10px;font-size:13px;margin:8px 0}
+.note{font-size:13px;color:var(--fg2);margin:6px 0 0}
+.m details{margin-top:6px;font-size:12.5px;color:var(--fg2)}
+.m details code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+{{NAV}}
+<main id="main">
+<p class="status" id="status" role="status"></p>
+
+<header class="hero">
+<p class="eyebrow" id="eyebrow"></p>
+<h1 id="headline"></h1>
+<p class="lede" id="lede"></p>
+<div class="figs" id="figs"></div>
+</header>
+
+<section aria-labelledby="h-first">
+<h2 id="h-first">Main findings: what the groups need to discuss</h2>
+<p class="sub" id="first-sub"></p>
+<ol class="find" id="findings"></ol>
+<h3 id="h-top" style="margin-top:20px">Highest-priority false friends</h3>
+<p class="sub">A false friend is the same word used with a different meaning. It is where a misunderstanding is most likely to cause a problem. The list is ordered by the group's priority, then by severity.</p>
+<ol class="find" id="top"></ol>
+</section>
+
+<section aria-labelledby="h-pair">
+<h2 id="h-pair">Do we understand each other?</h2>
+<p class="sub">Select two groups or sources. The map compares the terms each uses for every concept, and lists the results: false friends, synonyms, agreed terms and unique terms. The false friends and unique terms are what the two sides most need to discuss.</p>
+<div class="pick">
+<label for="pa">Compare<select id="pa"></select></label>
+<span class="and" aria-hidden="true">with</span>
+<label for="pb"><span class="vh">Compare </span>With<select id="pb"></select></label>
+</div>
+<p class="small" id="pair-note" role="status"></p>
+<div class="four" id="four"></div>
+<div id="pair-more" style="margin-top:12px"></div>
+</section>
+
+<section aria-labelledby="h-concepts" id="concepts">
+<h2 id="h-concepts">Concept by concept: each source's definition, quoted</h2>
+<p class="sub">Select a concept to see how each source defines or uses it, with the quote, a link to the source, and its relation to the reference meaning.</p>
+<div class="filters" role="group" aria-label="Filters">
+<label for="f-q">Search<input type="search" id="f-q" placeholder="A word or a concept"></label>
+<label for="f-theme">Theme<select id="f-theme"></select></label>
+<label for="f-pri">Priority<select id="f-pri"></select></label>
+<label for="f-scope">Scope<select id="f-scope"></select></label>
+<label for="f-src">Source<select id="f-src"></select></label>
+<label for="f-ans">Answer<select id="f-ans"></select></label>
+<button type="button" id="f-clear">Clear filters</button>
+</div>
+<p class="small" id="f-count" role="status"></p>
+<div class="cc">
+<nav aria-label="Concepts"><ul class="clist" id="clist"></ul></nav>
+<div id="detail" tabindex="-1" aria-live="polite"></div>
+</div>
+</section>
+
+<section aria-labelledby="h-read">
+<h2 id="h-read">How to read this map</h2>
+<div class="grid g3">
+<div class="card"><h3>The four answers</h3>
+<p><span class="pill k-cr">False friend</span> same word, different meaning. Marked high, medium or low.</p>
+<p><span class="pill k-ex">Synonym</span> different word, same meaning.</p>
+<p><span class="pill k-in">Agreed</span> same word, same meaning.</p>
+<p><span class="pill k-go">Unique</span> only one side has it.</p></div>
+<div class="card"><h3>How meaning is compared</h3><p class="small">Each definition is read for four characteristics: kind, coverage, conditions and attribution. The relation is worked out from those, by rule. "Evidence" says how many of the four the quote states. Where a concept has only a single label from method v0.1, the map says so.</p><p><a href="method.html">The method at a glance</a></p></div>
+<div class="card"><h3>Limits</h3><p class="small">It is not a statement of what any group means. It records what the sources say, at the versions listed below, as read by the people or AI assistant named in the status line. Each row says whether a person has checked it.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-src">
+<h2 id="h-src">Sources</h2>
+<p class="sub">Every source is pinned to the version that was read.</p>
+<div class="scroll"><table id="srcs"></table></div>
+</section>
+
+<section aria-labelledby="h-own" class="noprint">
+<h2 id="h-own">Use your own data</h2>
+<p class="sub">This page is a template. Choose a <code>map-data.json</code> file from your own run to see it here. The file stays on your computer: nothing is uploaded. The shape is described in <code>map-data-schema.md</code>.</p>
+<label for="own">Choose a map-data.json file <input type="file" id="own" accept=".json,application/json"></label>
+<p class="small" id="own-msg" role="status"></p>
+</section>
+
+</main>
+{{FOOTER}}
+</div>
+<script type="application/json" id="map-data">{{DATA}}</script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function href(u){return /^https?:\/\//i.test(u||"")?esc(u):""}
+var CELL={a:"false-friend",b:"synonym",c:"agreed",d:"unique",e:"unrelated","?":"unknown","a?":"false-friend"};
+var ANS={"false-friend":{l:"False friend",k:"k-ar"},synonym:{l:"Synonym",k:"k-ex"},agreed:{l:"Agreed",k:"k-in"},unique:{l:"Unique",k:"k-go"},unrelated:{l:"Different word, different meaning",k:"k-no"},unknown:{l:"Not enough evidence",k:"k-no"}};
+var SEVK={high:"k-cr",medium:"k-ar",low:"k-ma"},SEVR={high:0,medium:1,low:2};
+var ENTRY={def:"defined term",tref:"imported from another glossary",xref:"linked to another glossary",body:"used in the text, not defined",field:"a data field name"};
+var ROLE={"in-scope":"Own scope","own-scope":"Own scope","across-scope":"Other scope","other-scope":"Other scope",library:"Library",reference:"Reference"};
+var CH=["kind","coverage","conditions","attribution"];
+var D,S,A,st;
+
+/* ---------- words ---------- */
+function norm(t){return String(t||"").toLowerCase().replace(/\(.*?\)/g," ").replace(/[^a-z0-9]+/g," ").trim()}
+function sing(w){return w.replace(/(es|s)$/,"")}
+function wordAxis(a,b){
+  var x=norm(a),y=norm(b); if(!x||!y) return "none";
+  if(x===y||sing(x)===sing(y)) return "same";
+  if(x.indexOf(y)>=0||y.indexOf(x)>=0) return "variant";
+  var tx=x.split(" "),ty=y.split(" ");
+  var ini=function(t){return t.map(function(w){return w[0]}).join("")};
+  if((tx.length===1&&ty.length>1&&tx[0]===ini(ty))||(ty.length===1&&tx.length>1&&ty[0]===ini(tx))) return "variant";
+  for(var i=0;i<tx.length;i++)for(var j=0;j<ty.length;j++){
+    var p=tx[i],q=ty[j]; if(p.length<5||q.length<5) continue;
+    var n=0; while(n<p.length&&n<q.length&&p[n]===q[n]) n++;
+    if(n>=5) return "variant";
+  }
+  return "different";
+}
+/* ---------- meaning (data-model rules) ---------- */
+function set(v){if(v==null||v===""||v==="?")return null;return String(v).split(";").map(function(s){return s.trim()}).filter(Boolean)}
+function eqSet(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0})}
+function sub(a,b){return a.every(function(x){return b.indexOf(x)>=0})}
+function contradict(a,b){var g={},out=[];a.forEach(function(f){var i=f.indexOf(":");if(i>0)g[f.slice(0,i)]=f});
+  b.forEach(function(f){var i=f.indexOf(":");if(i>0){var k=f.slice(0,i);if(g[k]&&g[k]!==f&&out.indexOf(k)<0)out.push(k)}});return out}
+function derive(a,b){ /* a compared with b */
+  var ak=set(a.kind),bk=set(b.kind),ac=set(a.coverage),bc=set(b.coverage),an=set(a.conditions),bn=set(b.conditions),aa=set(a.attribution),ba=set(b.attribution);
+  var diff=[],known=0;
+  if(ak&&bk){known++;if(!eqSet(ak,bk))diff.push("kind")}
+  var cov=null; if(ac&&bc){known++;if(!eqSet(ac,bc)){diff.push("coverage");cov=sub(ac,bc)?"Narrower":sub(bc,ac)?"Broader":"Related"}}
+  if(an&&bn){known++;var g=contradict(an,bn);if(g.length)diff.push("conditions("+g.join(",")+")")}
+  if(aa&&ba){known++;if(!eqSet(aa,ba))diff.push("attribution")}
+  var rel;
+  if(diff.indexOf("kind")>=0) rel="Related";
+  else if(!ak||!bk) rel=diff.length?"Differs (kind unknown)":"Insufficient evidence";
+  else if(cov) rel=cov;
+  else if(diff.length) rel="Close match";
+  else rel=known>=3?"Exact match":"Consistent (partial evidence)";
+  return {relation:rel,deviation:diff.length,differs:diff.join(";"),evidence:known};
+}
+function sameMeaning(rel){return /^(Exact|Close|Consistent)/.test(rel)}
+function answerOf(word,rel){
+  if(rel==="No counterpart") return "unique";
+  if(rel==="Insufficient evidence") return "unknown";
+  var w=word==="same"||word==="variant";
+  if(sameMeaning(rel)) return w?"agreed":"synonym";
+  if(rel==="Differs (kind unknown)") return w?"false-friend":"unknown";
+  return w?"false-friend":"unrelated";
+}
+function sevOf(differs,dev){if(/kind/.test(differs||"")||dev>=3)return "high";if(/coverage/.test(differs||""))return "medium";return "low"}
+
+/* ---------- labels ---------- */
+function lab(group,key,fallback){var g=(A[group]||{});return g[key]||fallback}
+function scopeL(s){return lab("scope_labels",s,String(s).toUpperCase())}
+function themeL(t){return lab("theme_labels",t,pretty(t))}
+function pretty(v){return String(v).replace(/-/g," ").replace(/^./,function(c){return c.toUpperCase()})}
+function pv(v){var s=set(v);if(!s)return "not stated";return s.map(function(x){
+  var vl=(A.value_labels||{})[x]; if(vl) return vl;
+  return x.replace(/^mech:/,"mechanism: ").replace(/^([a-z]+):/,"$1: ").replace(/-/g," ")}).join(", ")}
+function pdiff(d){return String(d||"").split(";").filter(Boolean).map(function(x){return x.replace("(mech)"," (mechanism)").replace(/\((.*)\)/," ($1)").replace("  "," ")}).join(", ")}
+function priL(p){var m=/P(\d)/.exec(p||"");return m?"Priority "+m[1]+(/raised/.test(p)?" (raised by the group)":""):(p||"No priority")}
+function head(c){var i=c.label.indexOf(":");return i>0?c.label.slice(0,i):c.label}
+function tail(c){var i=c.label.indexOf(":");return i>0?c.label.slice(i+1).trim():""}
+function sshort(id){var s=S[id];return s?(s.short||s.title):id}
+function pill(m){
+  var a=m.A,k=ANS[a.answer]||ANS.unknown,t=k.l,cls=k.k;
+  if(a.answer==="false-friend"){ if(a.possible)t="Possible false friend"; if(a.severity){t+=" · "+a.severity;cls=SEVK[a.severity]} }
+  return '<span class="pill '+cls+'">'+esc(t)+'</span>';
+}
+function apill(ans,sev){var k=ANS[ans]||ANS.unknown,t=k.l,cls=k.k;if(ans==="false-friend"&&sev){t+=" · "+sev;cls=SEVK[sev]}return '<span class="pill '+cls+'">'+esc(t)+'</span>'}
+
+/* ---------- prepare ---------- */
+function prep(){
+  A=D.about||{}; S={}; (D.sources||[]).forEach(function(s){S[s.source_id]=s});
+  D.concepts.forEach(function(c){
+    var ref=null,prov=null; c.mappings.forEach(function(m){if(m.term_id===c.reference)ref=m;if(c.provisional_reference&&m.term_id===c.provisional_reference)prov=m});
+    if(!ref&&prov){ref=prov;c.provisional=true}
+    var refWord=ref?ref.term:head(c);
+    c.twoAxis=false;
+    c.mappings.forEach(function(m){
+      m.c=c; m.s=S[m.source_id]||{source_id:m.source_id,title:m.source_id,scope:"?"};
+      m.isRef=(m===ref);
+      var t=m.two_axis, lbl=m.v01_label||"";
+      m.none=!m.term||(t?t.relation==="No counterpart":lbl==="No counterpart");
+      if(t){
+        c.twoAxis=true;
+        var rel=t.override||t.relation, ev=parseInt(String(t.evidence),10);
+        var ans=t.override?answerOf(t.word,rel):(t.answer||CELL[t.cell]||answerOf(t.word,rel));
+        m.A={basis:"two-axis",word:t.word,relation:rel,derived:t.relation,override:t.override||"",why:t.override_reason||"",
+             deviation:parseInt(t.deviation,10)||0,differs:t.differs_on||"",evidence:isNaN(ev)?null:ev,answer:ans,possible:t.cell==="a?"||rel==="Differs (kind unknown)"};
+        if(ans==="false-friend") m.A.severity=t.severity||sevOf(m.A.differs,m.A.deviation);
+      }else{
+        var w=m.none?"none":wordAxis(m.term,refWord), sw=(w==="same"||w==="variant"), an;
+        if(lbl==="Same word, different meaning") an="false-friend";
+        else if(lbl==="Similar, different words") an="synonym";
+        else if(lbl==="One source only"||lbl==="No counterpart") an="unique";
+        else if(/^(Aligned|Exact|Close)/.test(lbl)) an=sw||m.isRef?"agreed":"synonym";
+        else if(/^(Broader|Narrower|Related)/.test(lbl)) an=sw?"false-friend":"unrelated";
+        else an="unknown";
+        m.A={basis:"v0.1",word:w,relation:lbl,answer:an};
+      }
+    });
+  });
+}
+
+/* ---------- top of page ---------- */
+function renderTop(){
+  $("#status").innerHTML="<b>Status: "+esc(A.status||"Status not given")+"</b>"+(A.date?" Dated "+esc(A.date)+".":"");
+  $("#eyebrow").textContent=A.title||"Alignment map";
+  $("#headline").textContent=A.headline||A.title||"Alignment map";
+  document.title=(A.title||"Alignment map")+": alignment map";
+  $("#lede").textContent=A.lede||"";
+  var all=[];D.concepts.forEach(function(c){all=all.concat(c.mappings)});
+  var ffc=D.concepts.filter(function(c){return c.mappings.some(function(m){return m.A.answer==="false-friend"})}).length;
+  var rev=all.filter(function(m){return m.checked_by&&m.checked_by!=="not yet reviewed"}).length;
+  var scopes={};(D.sources||[]).forEach(function(s){scopes[s.scope]=1});
+  var two=D.concepts.filter(function(c){return c.twoAxis}).length;
+  var figs=[[D.concepts.length,"concepts compared"],[(D.sources||[]).length,"sources, from "+Object.keys(scopes).length+" scopes"],[all.length,"terms and uses, each quoted"],[ffc,"concepts with a false friend"],[rev+" of "+all.length,"rows checked by a person"]];
+  if(two<D.concepts.length) figs.push([two+" of "+D.concepts.length,"concepts compared on characteristics; the rest carry a single v0.1 label"]);
+  $("#figs").innerHTML=figs.map(function(f){return '<div class="fig"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join("");
+  var F=A.findings||[];
+  $("#first-sub").textContent=F.length?"Each finding names the terms, the difference, and why it matters. Each links to the quoted evidence.":"";
+  $("#findings").innerHTML=F.map(function(f){
+    return '<li class="card"><h3>'+esc(f.title)+'</h3><p>'+esc(f.text)+'</p>'+(f.concept_id?'<p class="go"><button type="button" class="linkbtn" data-open="'+esc(f.concept_id)+'">See the evidence<span class="vh">: '+esc(f.title)+'</span></button></p>':'')+'</li>'}).join("");
+  $("#findings").hidden=!F.length;
+  var rank=D.concepts.map(function(c){
+    var ff=c.mappings.filter(function(m){return m.A.answer==="false-friend"}); if(!ff.length) return null;
+    var sev=null; ff.forEach(function(m){if(m.A.severity&&(sev==null||SEVR[m.A.severity]<SEVR[sev]))sev=m.A.severity});
+    var src=[];ff.forEach(function(m){var n=sshort(m.source_id);if(src.indexOf(n)<0)src.push(n)});
+    var dif=[];ff.forEach(function(m){(m.A.differs||"").split(";").forEach(function(d){d=d.replace(/\(.*/,"");if(d&&dif.indexOf(d)<0)dif.push(d)})});
+    return {c:c,n:ff.length,sev:sev,src:src,dif:dif};
+  }).filter(Boolean).sort(function(a,b){
+    return (a.c.priority||"P9").localeCompare(b.c.priority||"P9")||((a.sev?SEVR[a.sev]:3)-(b.sev?SEVR[b.sev]:3))||(b.n-a.n)});
+  $("#top").innerHTML=rank.slice(0,6).map(function(r){
+    var s=r.src.slice(0,4).join(", ")+(r.src.length>4?" and "+(r.src.length-4)+" more":"");
+    return '<li class="card"><h3>'+esc(head(r.c))+'</h3><p class="tags">'+apill("false-friend",r.sev)+'<span class="pill k-no">'+esc(priL(r.c.priority))+'</span>'+(r.sev?'':'<span class="pill k-no">v0.1 label</span>')+'</p>'+
+      '<p>'+r.n+(r.n===1?" use differs":" uses differ")+" from the reference meaning, in: "+esc(s)+"."+(r.dif.length?" They differ on "+esc(r.dif.join(", "))+".":"")+'</p>'+
+      '<p class="go"><button type="button" class="linkbtn" data-open="'+esc(r.c.concept_id)+'">See each source\'s words<span class="vh"> for '+esc(head(r.c))+'</span></button></p></li>'}).join("")||'<li class="card">No false friends recorded.</li>';
+}
+
+/* ---------- do we understand each other ---------- */
+function sideOpts(){
+  var by={};(D.sources||[]).forEach(function(s){(by[s.scope]=by[s.scope]||[]).push(s)});
+  var h='<optgroup label="Whole groups">';Object.keys(by).forEach(function(k){h+='<option value="scope:'+esc(k)+'">'+esc(scopeL(k))+': all sources</option>'});h+='</optgroup>';
+  Object.keys(by).forEach(function(k){h+='<optgroup label="'+esc(scopeL(k))+'">';by[k].forEach(function(s){h+='<option value="source:'+esc(s.source_id)+'">'+esc(s.short||s.title)+'</option>'});h+='</optgroup>'});
+  return h;
+}
+function inSide(sel,m){var i=sel.indexOf(":"),k=sel.slice(0,i),v=sel.slice(i+1);return k==="scope"?m.s.scope===v:m.source_id===v}
+function sideName(sel){var i=sel.indexOf(":"),k=sel.slice(0,i),v=sel.slice(i+1);return k==="scope"?scopeL(v):sshort(v)}
+function cls(m){var a=m.A.answer;if(m.isRef||a==="agreed"||a==="synonym")return "same";if(a==="false-friend"||a==="unrelated")return "diff";return null}
+function tl(m,sel){return String(m.term).toLowerCase()}
+function few(a){return a.slice(0,6).join("; ")+(a.length>6?"; and "+(a.length-6)+" more":"")}
+function renderPair(){
+  var a=$("#pa").value,b=$("#pb").value,na=sideName(a),nb=sideName(b);
+  var L={"false-friend":[],synonym:[],agreed:[],ua:[],ub:[],unknown:[],unrelated:[]},est=0,dir=0;
+  if(a===b){$("#pair-note").textContent="Pick two different groups or sources.";$("#four").innerHTML="";$("#pair-more").innerHTML="";return}
+  D.concepts.forEach(function(c){
+    var TB=c.mappings.filter(function(m){return !m.none&&inSide(b,m)});
+    var TA=c.mappings.filter(function(m){return !m.none&&inSide(a,m)&&TB.indexOf(m)<0});
+    if(!TA.length&&!TB.length) return;
+    if(!TB.length){L.ua.push({c:c,at:uniq(TA.map(function(m){return tl(m,a)}))});return}
+    if(!TA.length){L.ub.push({c:c,bt:uniq(TB.map(function(m){return tl(m,b)}))});return}
+    var G={};
+    TA.forEach(function(x){TB.forEach(function(y){
+      var w=wordAxis(x.term,y.term),ans,sev=null,dif="",basis;
+      if(x.characteristics&&y.characteristics){var r=derive(x.characteristics,y.characteristics);ans=answerOf(w,r.relation);dif=r.differs;if(ans==="false-friend")sev=sevOf(r.differs,r.deviation);basis="direct"}
+      else{var cx=cls(x),cy=cls(y),sw=(w==="same"||w==="variant");basis="est";
+        if(cx==="same"&&cy==="same")ans=sw?"agreed":"synonym";else if(cx&&cy&&cx!==cy)ans=sw?"false-friend":"unrelated";else ans="unknown"}
+      var k=ans+"|"+(sev||"")+"|"+basis,g=G[k]=G[k]||{c:c,ans:ans,sev:sev,basis:basis,at:[],bt:[],dif:[]};
+      var p=tl(x,a),q=tl(y,b);if(g.at.indexOf(p)<0)g.at.push(p);if(g.bt.indexOf(q)<0)g.bt.push(q);
+      dif.split(";").forEach(function(d){if(d&&g.dif.indexOf(d)<0)g.dif.push(d)});
+    })});
+    Object.keys(G).forEach(function(k){var g=G[k];L[g.ans].push(g);if(g.basis==="est")est++;else dir++});
+  });
+  L["false-friend"].sort(function(x,y){return ((x.sev?SEVR[x.sev]:3)-(y.sev?SEVR[y.sev]:3))||(x.c.priority||"").localeCompare(y.c.priority||"")});
+  function row(g){
+    return '<li><button type="button" class="linkbtn" data-open="'+esc(g.c.concept_id)+'"><b>'+esc(head(g.c))+'</b></button> '+
+      (g.ans==="false-friend"?apill(g.ans,g.sev)+" ":"")+(g.basis==="est"?'<span class="pill k-no">estimate from v0.1 labels</span>':"")+
+      '<div class="t"><span><b>'+esc(na)+' says</b>'+esc(few(g.at))+'</span><span><b>'+esc(nb)+' says</b>'+esc(few(g.bt))+'</span></div>'+
+      (g.dif.length?'<div class="note">Differs on: '+esc(pdiff(g.dif.join(";")))+'</div>':"")+'</li>';
+  }
+  function urow(key){return function(g){return '<li><button type="button" class="linkbtn" data-open="'+esc(g.c.concept_id)+'"><b>'+esc(head(g.c))+'</b></button><div class="note">'+esc(few(g[key]||[]))+'</div></li>'}}
+  function box(k,title,sub,rows,html){return '<div class="box"><header class="'+k+'"><span class="count" aria-hidden="true">'+rows.length+'</span><h3>'+esc(title)+' <span class="vh">('+rows.length+')</span></h3><p>'+esc(sub)+'</p></header>'+(rows.length?'<ul class="rows">'+rows.map(html).join("")+'</ul>':'<p class="empty">None found in this run.</p>')+'</div>'}
+  $("#four").innerHTML=
+    box("k-cr","False friends","Same word, different meaning. Discuss these first.",L["false-friend"],row)+
+    box("k-ex","Synonyms","Different words, same meaning.",L.synonym,row)+
+    box("k-in","Agreed","Same word, same meaning.",L.agreed,row)+
+    '<div class="box"><header class="k-go"><span class="count" aria-hidden="true">'+(L.ua.length+L.ub.length)+'</span><h3>Unique <span class="vh">('+(L.ua.length+L.ub.length)+')</span></h3><p>Concepts only one side has terms for.</p></header>'+
+      '<p class="empty"><b>Only '+esc(na)+'</b> ('+L.ua.length+')</p>'+(L.ua.length?'<ul class="rows">'+L.ua.map(urow("at")).join("")+'</ul>':"")+
+      '<p class="empty"><b>Only '+esc(nb)+'</b> ('+L.ub.length+')</p>'+(L.ub.length?'<ul class="rows">'+L.ub.map(urow("bt")).join("")+'</ul>':"")+'</div>';
+  var more="";
+  if(L.unknown.length) more+='<details><summary>Not enough evidence to say ('+L.unknown.length+')</summary><ul class="rows">'+L.unknown.map(row).join("")+'</ul></details>';
+  if(L.unrelated.length) more+='<details><summary>Different word and different meaning, grouped under one concept ('+L.unrelated.length+')</summary><ul class="rows">'+L.unrelated.map(row).join("")+'</ul></details>';
+  $("#pair-more").innerHTML=more;
+  $("#pair-note").textContent=na+" and "+nb+": "+dir+" comparisons made directly from characteristics"+(est?"; "+est+" are estimates, worked out from each side's v0.1 label against the reference meaning, and need checking.":".")+" \"Unique\" means no term from the other side was mapped to the concept in this run.";
+}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+
+/* ---------- concepts ---------- */
+function opt(sel,first,vals,labf){sel.innerHTML='<option value="">'+esc(first)+'</option>'+vals.map(function(v){return '<option value="'+esc(v)+'">'+esc(labf?labf(v):v)+'</option>'}).join("")}
+function fillFilters(){
+  opt($("#f-theme"),"All themes",uniq(D.concepts.map(function(c){return c.theme}).filter(Boolean)),themeL);
+  opt($("#f-pri"),"All priorities",uniq(D.concepts.map(function(c){return (c.priority||"").slice(0,2)}).filter(Boolean)).sort(),priL);
+  opt($("#f-scope"),"All scopes",uniq((D.sources||[]).map(function(s){return s.scope})),scopeL);
+  opt($("#f-src"),"All sources",(D.sources||[]).map(function(s){return s.source_id}),sshort);
+  opt($("#f-ans"),"All answers",["false-friend","synonym","agreed","unique","unknown"],function(v){return ANS[v].l});
+}
+function mOK(m){var f=st.f;return (!f.scope||m.s.scope===f.scope)&&(!f.src||m.source_id===f.src)&&(!f.ans||m.A.answer===f.ans)}
+function cOK(c){var f=st.f;
+  if(f.theme&&c.theme!==f.theme)return false; if(f.pri&&(c.priority||"").slice(0,2)!==f.pri)return false;
+  if((f.scope||f.src||f.ans)&&!c.mappings.some(mOK))return false;
+  if(f.q){var q=f.q.toLowerCase();if(c.label.toLowerCase().indexOf(q)<0&&!c.mappings.some(function(m){return (m.term||"").toLowerCase().indexOf(q)>=0}))return false}
+  return true}
+function renderList(){
+  var list=D.concepts.filter(cOK);
+  $("#f-count").textContent=list.length+" of "+D.concepts.length+" concepts shown.";
+  if(list.length&&list.indexOf(st.c)<0) st.c=list[0];
+  $("#clist").innerHTML=list.map(function(c){
+    var n=c.mappings.filter(function(m){return m.A.answer==="false-friend"}).length;
+    return '<li><button type="button" data-c="'+esc(c.concept_id)+'"'+(c===st.c?' aria-current="true"':'')+'><b>'+esc(head(c))+'</b><span>'+esc(priL(c.priority))+' · '+(n?n+(n===1?" false friend":" false friends"):"no false friends")+'</span></button></li>'}).join("")||'<li><p class="empty">No concept matches these filters.</p></li>';
+  renderDetail(list.length?st.c:null);
+}
+function mcard(m){
+  var a=m.A,h='<article class="m"><h4>'+esc(sshort(m.source_id))+'</h4><p class="small" style="margin:0 0 6px">'+esc(scopeL(m.s.scope))+(m.s.maturity?' · '+esc(m.s.maturity):'')+'</p><p class="tags">';
+  if(m.isRef) h+='<span class="pill k-de">'+(m.c.provisional?"Provisional reference":"Reference meaning")+'</span>';
+  h+=pill(m)+(a.basis==="v0.1"?'<span class="pill k-no">v0.1 label</span>':"")+'</p>';
+  if(m.none){h+='<p class="term">No counterpart found in this source.</p>'}
+  else{
+    h+='<p class="term">Term: <q>'+esc(m.term)+'</q>'+(m.entry&&ENTRY[m.entry]?' <span class="small">('+ENTRY[m.entry]+')</span>':'')+'</p>';
+    if(m.quote) h+='<blockquote>'+esc(m.quote)+'</blockquote>';
+    var u=href(m.link); if(u) h+='<p style="margin:0"><a href="'+u+'">Open the source text<span class="vh"> for '+esc(m.term)+' in '+esc(sshort(m.source_id))+'</span></a></p>';
+  }
+  if(a.basis==="two-axis"&&!m.none){
+    var d=a.differs.split(";").map(function(x){return x.replace(/\(.*/,"")});
+    if(m.characteristics){h+='<dl>'+CH.map(function(k){var df=d.indexOf(k)>=0;return '<dt>'+pretty(k)+'</dt><dd>'+esc(pv(m.characteristics[k]))+(df?' <span class="d">(differs)</span>':'')+'</dd>'}).join("")+'</dl>'}
+    h+='<p class="note">Relation: <b>'+esc(a.relation)+'</b> '+(a.override?'(set by a person; the rules gave '+esc(a.derived)+')':'(derived by rule)')+'. '+
+       (a.deviation?a.deviation+' of 4 characteristics differ: '+esc(pdiff(a.differs))+'. ':'No stated characteristic differs. ')+
+       (a.evidence!=null?'Evidence: '+a.evidence+' of 4 stated. ':'')+'Word: '+esc(a.word)+'.</p>';
+    if(a.override&&a.why) h+='<p class="note">Reason for the override: '+esc(a.why)+'</p>';
+    if(a.evidence!=null&&a.evidence<=1) h+='<p class="warn"><b>Thin evidence.</b> '+(a.evidence===0?'The quote says nothing about meaning.':'The quote states only one characteristic.')+' Treat this relation as a guess.</p>';
+  }else if(a.basis==="v0.1"){
+    h+='<p class="note">Label from method v0.1: <b>'+esc(a.relation||"none")+'</b>. A single label given on reading, not derived from characteristics.</p>';
+  }
+  if(m.note) h+='<p class="note">'+esc(m.note)+'</p>';
+  h+='<p class="note"><b>'+(m.checked_by&&m.checked_by!=="not yet reviewed"?'Checked by '+esc(m.checked_by):'Not yet reviewed by a person')+'</b></p>';
+  h+='<details><summary>Codes</summary><p>Term ID <code>'+esc(m.term_id)+'</code>'+(m.characteristics?'<br>Characteristics <code>'+esc(CH.map(function(k){return m.characteristics[k]}).join(" | "))+'</code>':'')+(m.two_axis?'<br>Differs on <code>'+esc(m.two_axis.differs_on||"none")+'</code>':'')+'</p></details></article>';
+  return h;
+}
+function renderDetail(c){
+  var el=$("#detail"); if(!c){el.innerHTML='<p class="empty">Choose a concept.</p>';return}
+  var ref=c.mappings.filter(function(m){return m.isRef})[0];
+  var h='<h3 style="font-size:22px;font-weight:400">'+esc(head(c))+'</h3>'+(tail(c)?'<p class="sub" style="margin-bottom:8px">'+esc(tail(c).replace(/^./,function(x){return x.toUpperCase()}))+'</p>':'');
+  h+='<p class="tags"><span class="pill k-no">'+esc(priL(c.priority))+'</span>'+(c.theme?'<span class="pill k-no">Theme: '+esc(themeL(c.theme))+'</span>':'')+(c.cluster?'<span class="pill k-no">'+esc(c.cluster)+'</span>':'')+'<span class="pill k-no">'+(c.twoAxis?"Compared on characteristics":"v0.1 labels only")+'</span></p>';
+  h+='<div class="facts"><div><b>Reference meaning</b>'+(ref&&!c.provisional?esc(sshort(ref.source_id))+": "+esc(ref.term):(c.reference==="open"?"Open: the group has not yet agreed its own meaning."+(ref?" Compared here against a provisional reference: "+esc(sshort(ref.source_id))+": "+esc(ref.term)+".":""):esc(c.reference||"Not set")))+'</div>'+
+     (c.owner?'<div><b>Proposed owner</b>'+esc(c.owner)+'</div>':'')+(c.action?'<div style="grid-column:1/-1"><b>Proposed action</b>'+esc(c.action)+'</div>':'')+'</div>';
+  var imp=String(c.impacts||"").split(";").map(function(x){var p=x.split("=");return p.length===2?[p[0],p[1]]:null}).filter(Boolean);
+  h+='<details class="small" style="margin-bottom:8px"><summary>Why this priority, and codes</summary>'+(imp.length?'<ul>'+imp.map(function(p){return '<li>'+esc(lab("impact_labels",p[0],p[0]))+': '+({0:"no effect",1:"possible effect",2:"shown by a quoted requirement, field or definition"}[p[1]]||esc(p[1]))+'</li>'}).join("")+'</ul>':'')+'<p>Concept ID <code>'+esc(c.concept_id)+'</code> · impacts <code>'+esc(c.impacts||"")+'</code></p></details>';
+  var ms=c.mappings.filter(mOK), hidden=c.mappings.length-ms.length;
+  if(hidden) h+='<p class="small">Showing '+ms.length+' of '+c.mappings.length+' entries, because filters are on.</p>';
+  var order=[];(D.sources||[]).forEach(function(s){if(order.indexOf(s.scope)<0)order.push(s.scope)});
+  if(A.own_scope&&order.indexOf(A.own_scope)>0){order.splice(order.indexOf(A.own_scope),1);order.unshift(A.own_scope)}
+  var rk={"false-friend":1,synonym:2,agreed:3,unique:4,unrelated:5,unknown:6};
+  order.forEach(function(sc){
+    var g=ms.filter(function(m){return m.s.scope===sc}); if(!g.length) return;
+    g.sort(function(x,y){return (y.isRef-x.isRef)||(rk[x.A.answer]-rk[y.A.answer])||((x.A.severity?SEVR[x.A.severity]:3)-(y.A.severity?SEVR[y.A.severity]:3))});
+    h+='<h4 class="scopehead">'+esc(scopeL(sc))+' · '+g.length+(g.length===1?" entry":" entries")+'</h4><div class="ms">'+g.map(mcard).join("")+'</div>';
+  });
+  el.innerHTML=h;
+}
+function openConcept(id){
+  var c=D.concepts.filter(function(x){return x.concept_id===id})[0]; if(!c) return;
+  st.f={q:"",theme:"",pri:"",scope:"",src:"",ans:""};["q","theme","pri","scope","src","ans"].forEach(function(k){$("#f-"+k).value=""});
+  st.c=c;renderList();$("#concepts").scrollIntoView();$("#detail").focus({preventScroll:true});
+}
+function renderSources(){
+  $("#srcs").innerHTML='<thead><tr><th scope="col">Source</th><th scope="col">Scope</th><th scope="col">Role in this run</th><th scope="col">Version read</th><th scope="col">Maturity</th></tr></thead><tbody>'+
+   (D.sources||[]).map(function(s){var u=href(s.link);return '<tr><th scope="row">'+(u?'<a href="'+u+'">'+esc(s.title)+'</a>':esc(s.title))+'</th><td>'+esc(scopeL(s.scope))+'</td><td>'+esc(ROLE[s.role]||s.role||"")+'</td><td style="overflow-wrap:anywhere">'+esc(s.version||"")+'</td><td>'+esc(s.maturity||"")+'</td></tr>'}).join("")+'</tbody>';
+}
+function start(data){
+  D=data; if(!D||!Array.isArray(D.concepts)) throw new Error("no concepts list");
+  prep(); st={c:D.concepts[0],f:{q:"",theme:"",pri:"",scope:"",src:"",ans:""}};
+  renderTop();
+  var o=sideOpts();$("#pa").innerHTML=o;$("#pb").innerHTML=o;
+  var dp=A.default_pair||[], own=(D.sources||[]).filter(function(s){return s.scope===A.own_scope})[0], oth=(D.sources||[]).filter(function(s){return s.scope!==A.own_scope&&/across|other/.test(s.role||"")})[0]||(D.sources||[]).filter(function(s){return s.scope!==A.own_scope})[0];
+  $("#pa").value=dp[0]||(own?"source:"+own.source_id:$("#pa").options[0].value);
+  $("#pb").value=dp[1]||(oth?"scope:"+oth.scope:$("#pb").options[1].value);
+  renderPair();fillFilters();renderList();renderSources();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-open]"); if(b){openConcept(b.getAttribute("data-open"));return}
+  var c=e.target.closest("[data-c]"); if(c){st.c=D.concepts.filter(function(x){return x.concept_id===c.getAttribute("data-c")})[0];renderList();
+    var n=document.querySelector('#clist [aria-current="true"]');if(n)n.focus()}
+});
+$("#pa").addEventListener("change",renderPair);$("#pb").addEventListener("change",renderPair);
+["q","theme","pri","scope","src","ans"].forEach(function(k){$("#f-"+k).addEventListener(k==="q"?"input":"change",function(){st.f[k]=this.value;renderList()})});
+$("#f-clear").addEventListener("click",function(){["q","theme","pri","scope","src","ans"].forEach(function(k){$("#f-"+k).value="";st.f[k]=""});renderList()});
+$("#own").addEventListener("change",function(){
+  var f=this.files[0]; if(!f) return; var r=new FileReader();
+  r.onload=function(){try{start(JSON.parse(r.result));$("#own-msg").textContent="Showing "+f.name+".";window.scrollTo(0,0)}catch(err){$("#own-msg").textContent="That file could not be read as map data: "+err.message}};
+  r.readAsText(f);
+});
+start(JSON.parse(document.getElementById("map-data").textContent));
+})();
+</script>
+</body>
+</html>

@@ -3,13 +3,16 @@
 > **Version:** Draft v0.2, not yet reviewed by [@NickyHickman](https://github.com/NickyHickman)
 > **Created:** 2026-12-04 (v0.1); revised 2026-12-04 after a blind test run and a pilot
 > **Editor:** [@NickyHickman](https://github.com/NickyHickman)
-> **Authority:** Informative. A pattern that a working group can adapt, not a ToIP process.
+> **Authority:** Informative. A general method that any group can adapt, not a ToIP process. The examples come from the
+> ToIP Decentralized Trust Graph Working Group (DTGWG). The method has not been reviewed or adopted by the ToIP Concepts
+> and Terminology Working Group (CTWG).
 > **AI assistance:** Drafted with an AI assistant (Claude), from the DTG terminology work of 30 Nov to 2 Dec 2026, a
 > blind test run on part of the DTG terms and the KERI suite, and a pilot of the two-axis mapping.
 
 ## Summary
 
-**The question.** When groups need to work together, the basic question is: *do we understand each other?* This method
+**Purpose.** The method helps people identify what they need to talk about, and where problems could arise from
+misunderstanding. When groups need to work together, the basic question is: *do we understand each other?* The method
 answers it in four parts:
 - **a) False friends:** where do we use the same word but mean something different? This matters most for trust
   assurance, conformance testing and interoperability.
@@ -17,16 +20,16 @@ answers it in four parts:
 - **c) Agreed:** which words and meanings do we share?
 - **d) Unique:** which words or concepts are only yours, and so need to be learned?
 
-**Alignment, not uniformity.** Each terminology belongs to a scope, and scopes may legitimately differ. The aim is to
+**Scopes.** Each terminology belongs to a scope, and scopes may legitimately differ. The aim is to
 let groups integrate, interwork or interoperate, not to make everyone use the same language. Within your own scope, a
 false friend is a conflict to resolve. Across scopes, it is a fact to record accurately.
 
-**Two axes.** Every term is compared on its **word** (same, variant, different) and its **meaning**. Meaning is compared
+**How terms are compared.** Every term is compared on its **word** (same, variant, different) and its **meaning**. Meaning is compared
 on named **characteristics** (kind, coverage, conditions, attribution). The relation (exact, close, broader, narrower,
 related, no counterpart) and a **deviation** count (how many characteristics differ) are derived from them, not
 asserted. A person can override a derived relation, with a reason.
 
-**What you get:**
+**What the method produces:**
 - **The alignment map:** a web page that shows each concept with every group's definition side by side, quoted and
   linked, and how they relate. Its **"Do we understand each other?"** view takes any two groups and lists their false
   friends, synonyms, agreed terms and unique terms.
@@ -53,29 +56,61 @@ asserted. A person can override a derived relation, with a reason.
 move through `proposed`, `draft`, `agreed`, `deprecated` and `retired`; the owning group decides, with a 14-day
 objection period for substantive changes; sources are re-checked at each milestone and the map is rebuilt.
 
-**Read next:** [Purpose](#purpose-do-we-understand-each-other) · [Two axes](#the-two-axes) ·
+**Read next:** [Purpose](#purpose) · [Why compare terms](#why-compare-terms-interoperability-interworking-and-alignment) ·
+[The CTWG](#how-the-method-supports-the-ctwgs-tooling-and-approach) · [Two axes](#the-two-axes) ·
 [Phase 1](#phase-1-baseline) · [Phase 2](#phase-2-maintain) · [Data model](data-model.md)
 
 ---
 
-## Purpose: do we understand each other?
+## Purpose
 
 Groups that work together, on specifications in one stack or across stacks, use the same words with different meanings
 and different words for the same meanings. Readers, implementers and assessors then build, test and judge different
 things while believing they agree.
 
-Alignment is not about making everyone use the same language. As in the ToIP Concepts and Terminology WG's approach,
-each terminology belongs to a **scope**, curated by its own community, and different scopes may define the same word
-differently. The purpose is to let groups work together: to integrate, interwork or interoperate across specifications
-or within a stack. People need to see what each group means, how the meanings relate, and where a difference matters.
+The method helps people identify what they need to talk about, and where problems could arise from misunderstanding.
+It does not ask groups to use the same words. As in the CTWG's approach, each terminology belongs to a **scope**,
+curated by its own community, and different scopes may define the same word differently.
 
-The measuring is the same wherever you look. What you do with the result depends on the scope:
+The comparison is the same in every case. What to do with the result depends on the scope:
 
 | | Within your own scope | Across scopes |
 |---|---|---|
 | Example | Specifications that reference each other normatively | DTG and the KERI suite; DTG and W3C DID and VC |
 | A false friend is | A conflict to resolve, because it breaks conformance between the specifications | A fact to record, so that implementers can map between the stacks |
 | What the work produces | Change proposals, through the change process (phase 2) | Mappings in the map. Questions for the other community go through that community's own process |
+
+## Why compare terms: interoperability, interworking and alignment
+
+Groups depend on each other's terms in three ways. Each one fails if a term is read differently on the two sides.
+
+| | Between | What fails if a term is read differently |
+|---|---|---|
+| **Interoperability** | Systems | Two implementations exchange data and act on it. If a field or a requirement uses a term with two meanings, the systems behave differently, or a conformance test passes something it should fail |
+| **Interworking** | Groups | People in one group read, review and build on another group's documents. If they read a term with their own meaning, decisions and reviews rest on a misreading |
+| **Alignment** | Specifications in one stack | Specifications that refer to each other normatively need each shared term to have one meaning and one owner. Otherwise a requirement in one specification means something else in the next |
+
+The method records what each group means, shows how the meanings relate, and marks the differences that affect
+interoperability, interworking or alignment. Those differences are the list of things to discuss.
+
+## How the method supports the CTWG's tooling and approach
+
+The [ToIP Concepts and Terminology Working Group (CTWG)](https://lf-toip.atlassian.net/wiki/spaces/HOME/pages/22978063/Concepts+Terminology+Working+Group)
+helps ToIP groups develop the terms and concepts they need, and provides glossaries and glossary tooling to deal with
+misunderstandings between them. Its deliverables include the [ToIP Main Glossary](https://trustoverip.github.io/ctwg-main-glossary/)
+and the Spec-Up-T glossary tooling, described in the [ToIP Concepts and Terminology Guide](https://trustoverip.github.io/ctwg-terminology-governance-guide).
+This method builds on both, and adds a way to compare what the glossaries say.
+
+| CTWG tooling or approach | How the method supports it |
+|---|---|
+| Each group may keep its own glossary, alongside the Main Glossary | The method treats each glossary as a scope with its own owner. It compares scopes. It does not merge them |
+| Spec-Up-T: terms defined once, and referenced or imported elsewhere | The method reads Spec-Up-T term files directly, and records whether a term is defined, imported or linked. Its proposals for a group's own terms are "one home for each term", which is what Spec-Up-T references need |
+| The ToIP Main Glossary | It is a source in every ToIP alignment. Groups check it before defining a new term. A term that belongs in it is proposed to the CTWG |
+| Mapping ToIP terms onto terms used in other domains and contexts | The alignment map is that mapping, for one slice of vocabulary at a time, with every source quoted and linked. It can be exported in W3C SKOS for other tools |
+| Decisions about shared terminology | The method leaves them with the owning group and the CTWG. Where the shared term library should live, and who curates it, is an open question for the CTWG |
+
+This describes how the method fits the CTWG's published tooling and scope. The method has not been reviewed or adopted
+by the CTWG.
 
 ## The two axes
 
@@ -100,7 +135,7 @@ Each concept has its own list of allowed values for each characteristic. A value
 The number of characteristics known is the term's **evidence** (0 to 4). Low evidence means the relation is a guess, and
 the map says so.
 
-### The relation, derived
+### Deriving the relation
 
 Compare each term with the concept's **reference meaning** (your own scope's, once agreed), or compare any two terms
 directly:
@@ -365,7 +400,7 @@ ask with the **Add a source** form.
 4. Within your own scope, raise false friends as Add or Amend issues. Across scopes, record the relations.
 5. Rebuild the map, and announce the change.
 
-**A specification still being written is the best time to align.** Its authors should check the library and the map
+**Specifications still being written.** Aligning while a specification is drafted costs least. Its authors should check the library and the map
 as they draft, and use the Add form for each new term, so that clashes are prevented rather than found later.
 
 ### Re-checking the sources
@@ -392,7 +427,7 @@ Decide these at stage 0, and write them down:
 
 The DTG working group's settings are in [proposal.md](https://github.com/trustoverip/dtgwg-general/blob/main/terminology/proposal.md) and [sources.md](https://github.com/trustoverip/dtgwg-general/blob/main/terminology/sources.md).
 
-## What the DTG work taught us
+## Lessons from the DTG work
 
 From the first DTG baseline (30 Nov to 2 Dec 2026):
 - Two important sources, including the umbrella specification, were missed at first. Hence the source checklist.

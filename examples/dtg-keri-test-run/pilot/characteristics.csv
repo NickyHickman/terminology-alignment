@@ -46,7 +46,7 @@ TA-012,toip-main-glossary:delegation-credential,act-in-name,?,mech:credential,?
 TA-012,essif-lab-framework:delegate,obligation,org;person,?,delegatee
 TA-012,essif-lab-framework:mandate,act-in-name,org;person,bounded,delegator
 TA-012,w3c-did-1.0:did-delegate,key-use,?,mech:did-document,?
-TA-012,keri-suite-glossary:delegation,identifier-control,aid,mech:kel,?
+TA-012,keri-suite-glossary:delegation,?,?,?,?
 TA-012,keri-suite-glossary:delegated-identifier,identifier-control,aid,mech:kel,?
 TA-012,keri-suite-glossary:cooperative-delegation,identifier-control,aid,mech:kel,?
 TA-012,keri-suite-glossary:nested-cooperative-delegated-identifiers,identifier-control,aid,mech:kel,?

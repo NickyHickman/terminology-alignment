@@ -54,11 +54,13 @@ V = {  # term_id: (K, COV, COND, ATT)
  'keri-dossier-spec:delegation': (Q, Q, Q, Q),
  'keri-spec:delegate-delegatee': ('identifier-control', {AID}, {'mech:kel'}, 'delegator'),
 }
-for t in ['keri-suite-glossary:delegation','keri-suite-glossary:delegated-identifier','keri-suite-glossary:cooperative-delegation',
+for t in ['keri-suite-glossary:delegated-identifier','keri-suite-glossary:cooperative-delegation',
           'keri-suite-glossary:nested-cooperative-delegated-identifiers','keri-suite-glossary:delegator','keri-suite-glossary:delegatee',
           'keri-wot-terms:delegated-identifier','keri-wot-terms:cooperative-delegation','keri-wot-terms:nested-cooperative-delegated-identifiers',
           'keri-spec:delegation','keri-spec:delegator','keri-spec:delegated-identifier','keri-did-webs:delegated']:
     V[t] = ('identifier-control', {AID}, {'mech:kel'}, Q)
+# a tref with no quote of its own: characteristics come from quotes only
+V['keri-suite-glossary:delegation'] = (Q, Q, Q, Q)
 V.update({
  # ---- TA-011 principal. Reference: VTI principal
  'dtg-vti-spec:principal': ('represented-party', {P,O,A}, {'authority-source'}, Q),

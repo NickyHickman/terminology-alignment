@@ -30,22 +30,22 @@
 
 | | Delegation | Principal | Controller |
 |---|---|---|---|
-| a: same word, different meaning | 27 | 8 | 13 |
+| a: same word, different meaning | 26 | 8 | 13 |
 | b: different word, same meaning | 2 | 0 | 2 |
 | c: same word, same meaning | 8 | 7 | 11 |
 | d: no counterpart | 0 | 1 | 0 |
 | e: different word, different meaning | 2 | 1 | 2 |
-| not enough evidence | 8 | 1 | 0 |
+| not enough evidence | 9 | 1 | 0 |
 
-- **The cells agree with the test agent's labels in 73 of 84 rows that have evidence (87%).**
+- **The cells agree with the test agent's labels in 72 of 83 rows that have evidence (87%).**
   - 8 of the 11 disagreements are one pattern. The agent said *Close match* where the characteristics show a
     coverage difference, so *Broader* or *Narrower*. Examples: ToIP delegation covers parties only, while the
     Credentials VDC also covers agents and devices; the KERI controller can be a group (multi-sig). The
     characteristics keep the direction, which the agent's label lost.
   - 1 is a real difference of reading: is "account controller" the same kind as an identifier controller?
   - 1 is thin evidence.
-- **9 of 93 rows (10%) give no basis for any label.** These are uses in the body text with nothing said about meaning.
-  The agent labelled them anyway. The `evidence` column (characteristics known, out of 4) makes this visible.
+- **10 of 93 rows (11%) give no basis for any label.** These are uses in the body text with nothing said about meaning.
+  The agent labelled them anyway. (One is a KERI glossary entry imported from ToIP with no text of its own.) The `evidence` column (characteristics known, out of 4) makes this visible.
 
 ## What comparing pairs found
 

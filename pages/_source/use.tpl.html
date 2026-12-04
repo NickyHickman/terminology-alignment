@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminology alignment: how to use it</title>
+<style>
+{{CSS}}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:16px}
+.routes .card{display:flex;flex-direction:column}
+.routes .card p:last-child{margin-top:auto}
+.routes .n{font:300 34px/1 var(--disp);color:var(--fg2)}
+.stage{border:1px solid var(--rule);border-radius:8px;margin:0 0 8px;background:var(--surf)}
+.stage>summary{padding:11px 14px;font:500 15px var(--disp);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stage>summary .l{font:400 13.5px var(--body);color:var(--fg2)}
+.stage .in{padding:0 14px 14px}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{margin:0 0 6px}
+.chk label{display:flex;gap:8px;align-items:flex-start}
+.chk input{margin-top:5px;width:16px;height:16px;accent-color:var(--btn-bg)}
+.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 10px}
+.io div{border-left:3px solid var(--de-b);padding:2px 0 2px 10px;font-size:14px}
+.io div.h{border-color:var(--ma-b)}
+.io b{display:block;font:500 11px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--fg2)}
+.copyrow{display:flex;gap:10px;align-items:center;margin:0 0 8px}
+.csv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.csv code{display:block;overflow-wrap:anywhere;margin-top:6px;font-size:12px;padding:6px 8px}
+.rules{white-space:pre-wrap;font:13px/1.6 var(--body);margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;list-style:none;padding:0;margin:0 0 16px;counter-reset:s}
+.steps li{counter-increment:s;border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:0;font-size:14px}
+.steps li::before{content:counter(s);display:block;font:300 28px/1 var(--disp);color:var(--fg2);margin-bottom:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+{{NAV}}
+<main id="main">
+<p class="status"><b>Status: draft, not yet reviewed by @NickyHickman.</b> 4 December 2026. The prompts and the skill are drafts and have not yet been tested by a second group.</p>
+
+<header class="hero">
+<p class="eyebrow">How to use it</p>
+<h1>How to run a terminology alignment: three routes</h1>
+<p class="lede">The method is the same on each route: nine stages, five CSV files, and a check by a named person at the end of each stage. The routes differ in who reads and compares the sources: people, an AI assistant, or Claude with scripts.</p>
+<div class="routes">
+  <div class="card"><span class="n" aria-hidden="true">1</span><h2>By hand</h2><p>For groups with no AI tools. CSV templates you can open in any spreadsheet, a checklist for each stage, and the issue forms.</p><p><a class="btn primary" href="#hand">Start here: by hand</a></p></div>
+  <div class="card"><span class="n" aria-hidden="true">2</span><h2>With any AI assistant</h2><p>For anyone with a chat assistant. One prompt for each stage, ready to copy. Each says what to paste in, what you get back, and what a person must check.</p><p><a class="btn primary" href="#prompts">Start here: the prompt pack</a></p></div>
+  <div class="card"><span class="n" aria-hidden="true">3</span><h2>With Claude</h2><p>For people who use Claude Code or claude.ai. A skill that walks through the stages and stops for your check after each one.</p><p><a class="btn primary" href="#skill">Start here: the Claude skill</a></p></div>
+</div>
+<p class="small" style="margin-top:12px">New to the method? Read <a href="method.html">the method at a glance</a> first (five minutes), and look at <a href="alignment-map.html">an example map</a>.</p>
+</header>
+
+<section aria-labelledby="h-ex">
+<h2 id="h-ex">Start with the purpose</h2>
+<p class="sub">Every route starts at stage 0, which records what the alignment is for: interoperability, interworking, or alignment within a stack. The purpose decides which sources are compared and which results to read first. Two examples:</p>
+<div class="grid g2">
+<div class="card"><p class="eyebrow">Example A · interoperability across two stacks</p><h3>"Can our implementers work across both?"</h3>
+<p class="small">The Decentralized Trust Graph Working Group (DTGWG) and the KERI suite. This is the test run in this repository.</p>
+<ul class="small"><li><b>Purpose:</b> consistency inside DTG, and interoperability with KERI.</li><li><b>Own scope:</b> the DTG specifications. KERI's terms are recorded, not changed.</li><li><b>Slice:</b> two themes, "acting for others" and "the entity model".</li><li><b>Result to read first:</b> false friends, because they are where the two stacks could misread each other.</li></ul>
+<p><a href="alignment-map.html">See the map for this example</a></p></div>
+<div class="card"><p class="eyebrow">Example B · alignment within a stack · illustrative</p><h3>"Which terms are ours alone?"</h3>
+<p class="small">A task force writing one protocol specification, for example the Trust Registry Query Protocol (TRQP) Task Force in the ToIP Technology Stack Working Group.</p>
+<ul class="small"><li><b>Purpose:</b> find the terms unique to the task force's scope, which it must define and own, and the terms it should reuse from others.</li><li><b>Own scope:</b> the protocol specification.</li><li><b>Other scopes:</b> the glossaries and specifications it builds on.</li><li><b>Result to read first:</b> unique terms, then false friends.</li></ul>
+<p class="small">This is an illustration of how the method could be set up. It is not a statement of that task force's plans.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-hand" id="hand">
+<p class="eyebrow">Route 1</p>
+<h2 id="h-hand">By hand: templates, checklists and forms</h2>
+<h3>The five CSV files</h3>
+<p class="sub">Everything is kept in five linked CSV files. They open in Excel, Google Sheets or LibreOffice. Each button saves an empty file with the right column headings. The columns are explained in the <a href="https://github.com/NickyHickman/terminology-alignment/blob/main/data-model.md">data model</a>.</p>
+<div class="csv">
+{{CSVS}}
+</div>
+<p class="small" id="csv-msg" role="status" style="margin-top:8px"></p>
+<p class="small">Three columns in <code>mappings.csv</code> are worked out by rule, not judged: relation, answer and severity. The rule is on <a href="method.html#h-m">the method page</a>.</p>
+
+<h3 style="margin-top:24px">A checklist for each stage</h3>
+<p class="sub">Open a stage, do the work, and tick each line before the named person signs it off. The ticks are not saved: print the page, or copy the list into your own notes.</p>
+{{CHECKLISTS}}
+
+<h3 style="margin-top:24px">The issue forms, for changes after the baseline</h3>
+<div class="grid g4">
+  <div class="card"><h4>Add a term</h4><p class="small">Term, definition, why it is needed, scope, proposed owner, and the searches you made for clashes.</p></div>
+  <div class="card"><h4>Amend a term</h4><p class="small">Current and proposed text, whether the change is editorial or substantive, and where the term is used.</p></div>
+  <div class="card"><h4>Retire a term</h4><p class="small">What to use instead, why, which documents to update, and a retirement date.</p></div>
+  <div class="card"><h4>Add a source</h4><p class="small">A new specification or community, with its exact version.</p></div>
+</div>
+<p style="margin-top:12px"><a class="btn" href="https://github.com/NickyHickman/terminology-alignment/issues/new/choose">Try the forms in the repository</a></p>
+<p class="small">The forms there are set up for DTG as an example, and issues in that repository change nothing elsewhere. To use them in your own repository, copy the four form files and change the list of owning groups.</p>
+</section>
+
+<section aria-labelledby="h-prompts" id="prompts">
+<p class="eyebrow">Route 2</p>
+<h2 id="h-prompts">With any AI assistant: the prompt pack</h2>
+<ol class="steps">
+<li><b>Copy the stage's prompt</b> into your assistant, and paste your material where it says [PASTE].</li>
+<li><b>Save what comes back</b> as rows in the CSV files from route 1.</li>
+<li><b>A named person checks it</b> against the list for that stage, and records who checked and when.</li>
+<li><b>Only then</b> go on to the next stage, with the checked output as the next input.</li>
+</ol>
+<details class="stage"><summary>The rules every prompt carries <span class="l">Each prompt ends with these, so each one works on its own</span></summary><div class="in"><p class="rules">{{RULES}}</p></div></details>
+<p class="sub" style="margin-top:14px">An assistant speeds up the reading and comparing. Its output can contain errors, such as a reworded quote, or a meaning that the source does not state. The check after each stage is there to find them.</p>
+{{PROMPTS}}
+<p class="small" id="copy-msg" role="status"></p>
+<p class="small">The same prompts are in one file, <code>generic-prompts.md</code>, in the repository.</p>
+</section>
+
+<section aria-labelledby="h-skill" id="skill">
+<p class="eyebrow">Route 3</p>
+<h2 id="h-skill">With Claude: the terminology-alignment skill</h2>
+<div class="card k-ma" style="border-width:1.5px;margin-bottom:14px"><p><b>Not yet published.</b> The skill is a draft. Its scripts are being added and tested. This section describes what it will do.</p></div>
+<div class="grid g2">
+<div>
+<h3>What it does</h3>
+<ul>
+<li>Walks through the nine baseline stages in order, and the maintain tasks afterwards.</li>
+<li>Uses scripts for the repeatable parts: extracting terms from machine-readable sources, working out the word comparison, deriving relations from characteristics, and building the map.</li>
+<li>Reads and compares definitions, quoting every source and writing "not stated" where a source is silent.</li>
+<li>Stops at the end of every stage and asks you to check, before it goes on.</li>
+<li>Marks everything it writes "not yet reviewed" until you say otherwise.</li>
+</ul>
+</div>
+<div>
+<h3>How to install it</h3>
+<p class="small">To be confirmed when the skill is published.</p>
+<ul>
+<li><b>Claude Code:</b> copy the <code>terminology-alignment</code> skill folder into your project's skills folder.</li>
+<li><b>claude.ai:</b> add the packaged skill file in your skill settings, if your plan and organisation allow it.</li>
+</ul>
+<h3>A first prompt to try</h3>
+<div class="copyrow"><button type="button" class="copy" data-copy="skill-first">Copy the first prompt</button></div>
+<pre id="skill-first">Use the terminology-alignment skill.
+
+We are [YOUR GROUP]. We need to work with [THE OTHER GROUPS, SPECIFICATIONS OR STACKS].
+We want to know: [YOUR QUESTION, for example "which terms are unique to our scope?" or "where do we use the same word with a different meaning?"].
+
+Start at stage 0, purpose and slice. Stop for my check at the end of each stage.</pre>
+</div>
+</div>
+</section>
+
+</main>
+{{FOOTER}}
+</div>
+<script>
+(function(){
+function say(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button.copy");
+  if(b){var pre=document.getElementById(b.getAttribute("data-copy")),t=pre.textContent,name=b.getAttribute("data-name")||"The prompt";
+    var done=function(){say("copy-msg",name+" was copied.");var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1600)};
+    var fall=function(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");done()}catch(x){say("copy-msg","Select the text and copy it by hand.")}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fall)}else fall();
+    return}
+  var d=e.target.closest("button.dl");
+  if(d){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([d.getAttribute("data-cols")+"\r\n"],{type:"text/csv"}));a.download=d.getAttribute("data-file");document.body.appendChild(a);a.click();a.remove();say("csv-msg",d.getAttribute("data-file")+" was saved.")}
+});
+})();
+</script>
+</body>
+</html>

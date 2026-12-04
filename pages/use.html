@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminology alignment: how to use it</title>
+<style>
+:root{color-scheme:light dark;
+--bg:#FFFFFF;--surf:#FFFFFF;--fg:#151047;--fg2:#4E4B6E;--rule:#DCDCE6;--tint:#F7F7FA;--link:#0B7A69;
+--btn-bg:#151047;--btn-fg:#FFFFFF;--accent:#921414;
+--in-f:#E7EFF5;--in-b:#4F7FA0;--in-t:#2B4F68;
+--ex-f:#EEF0DD;--ex-b:#737A3A;--ex-t:#45481A;
+--ma-f:#F6EEDB;--ma-b:#9C7428;--ma-t:#634410;
+--de-f:#E3F4F1;--de-b:#0F8F7B;--de-t:#075347;
+--go-f:#EAE9F5;--go-b:#4B4590;--go-t:#2C2766;
+--ar-f:#F8E9DC;--ar-b:#B35A20;--ar-t:#743611;
+--cr-f:#F8E4E2;--cr-b:#921414;--cr-t:#7E1111;
+--disp:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{
+--bg:#0E0B2E;--surf:#17133F;--fg:#F1F1F6;--fg2:#B3B1CC;--rule:#2F2A66;--tint:#17133F;--link:#4FD1B8;
+--btn-bg:#109F89;--btn-fg:#151047;--accent:#F08A80;
+--in-f:#1E3550;--in-b:#7FA9C6;--in-t:#D6E6F1;
+--ex-f:#33361A;--ex-b:#B9BE86;--ex-t:#E8EAD2;
+--ma-f:#3D2F12;--ma-b:#D2AE63;--ma-t:#F4E6C6;
+--de-f:#0F3A35;--de-b:#4FD1B8;--de-t:#CDEFE8;
+--go-f:#25205C;--go-b:#A7A2E0;--go-t:#E4E2F7;
+--ar-f:#43230F;--ar-b:#E89A66;--ar-t:#F8DCC7;
+--cr-f:#4A1418;--cr-b:#F08A80;--cr-t:#F9D3CF}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.65 var(--body);overflow-x:clip}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:8px;z-index:9}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+nav.top .name{font:400 16px var(--disp);margin-right:auto}
+nav.top a[aria-current=page]{color:var(--fg);font-weight:600;text-decoration:none}
+.status{margin:16px 0 0;padding:10px 14px;border:1.5px solid var(--ar-b);background:var(--ar-f);color:var(--ar-t);border-radius:8px;font-size:14px}
+.status b{font-weight:600}
+header.hero{padding:26px 0 6px}
+.eyebrow{font:500 11px var(--body);text-transform:uppercase;letter-spacing:.14em;color:var(--fg2);margin:0 0 8px}
+h1{font:300 clamp(28px,4.2vw,40px)/1.12 var(--disp);letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h2{font:400 24px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h3{font:500 16px/1.35 var(--disp);margin:0 0 6px}
+h4{font:600 14px/1.4 var(--body);margin:0 0 4px}
+p{margin:0 0 12px}
+.lede{font-size:17px;max-width:70ch}
+.sub{color:var(--fg2);max-width:74ch}
+section{padding:30px 0;border-top:1px solid var(--rule)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;background:var(--surf)}
+.card>:last-child{margin-bottom:0}
+.pill{display:inline-block;font:500 12px/1.5 var(--body);border:1.5px solid;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.k-in{background:var(--in-f);border-color:var(--in-b);color:var(--in-t)}
+.k-ex{background:var(--ex-f);border-color:var(--ex-b);color:var(--ex-t)}
+.k-ma{background:var(--ma-f);border-color:var(--ma-b);color:var(--ma-t)}
+.k-de{background:var(--de-f);border-color:var(--de-b);color:var(--de-t)}
+.k-go{background:var(--go-f);border-color:var(--go-b);color:var(--go-t)}
+.k-ar{background:var(--ar-f);border-color:var(--ar-b);color:var(--ar-t)}
+.k-cr{background:var(--cr-f);border-color:var(--cr-b);color:var(--cr-t)}
+.k-no{background:var(--tint);border-color:var(--fg2);color:var(--fg)}
+button,.btn,select,input[type=search],input[type=file]{font:500 14px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--fg2);border-radius:5px;padding:8px 12px;min-height:40px}
+button,.btn{cursor:pointer;display:inline-block;text-decoration:none}
+.btn.primary,button.primary{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+button[aria-pressed=true]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600}
+caption{text-align:left;color:var(--fg2);font-size:13px;padding:0 0 6px}
+.scroll{overflow-x:auto}
+blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--de-b);background:var(--tint);font-size:14px}
+code,pre{font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{background:var(--tint);padding:1px 4px;border-radius:3px}
+pre{background:var(--tint);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;max-height:420px;overflow:auto}
+details>summary{cursor:pointer}
+.small{font-size:13px;color:var(--fg2)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 4px}
+footer{padding:18px 0 34px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--fg2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{nav.top,.noprint{display:none}}
+
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:16px}
+.routes .card{display:flex;flex-direction:column}
+.routes .card p:last-child{margin-top:auto}
+.routes .n{font:300 34px/1 var(--disp);color:var(--fg2)}
+.stage{border:1px solid var(--rule);border-radius:8px;margin:0 0 8px;background:var(--surf)}
+.stage>summary{padding:11px 14px;font:500 15px var(--disp);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stage>summary .l{font:400 13.5px var(--body);color:var(--fg2)}
+.stage .in{padding:0 14px 14px}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{margin:0 0 6px}
+.chk label{display:flex;gap:8px;align-items:flex-start}
+.chk input{margin-top:5px;width:16px;height:16px;accent-color:var(--btn-bg)}
+.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 10px}
+.io div{border-left:3px solid var(--de-b);padding:2px 0 2px 10px;font-size:14px}
+.io div.h{border-color:var(--ma-b)}
+.io b{display:block;font:500 11px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--fg2)}
+.copyrow{display:flex;gap:10px;align-items:center;margin:0 0 8px}
+.csv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.csv code{display:block;overflow-wrap:anywhere;margin-top:6px;font-size:12px;padding:6px 8px}
+.rules{white-space:pre-wrap;font:13px/1.6 var(--body);margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;list-style:none;padding:0;margin:0 0 16px;counter-reset:s}
+.steps li{counter-increment:s;border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:0;font-size:14px}
+.steps li::before{content:counter(s);display:block;font:300 28px/1 var(--disp);color:var(--fg2);margin-bottom:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+<nav class="top" aria-label="Pages"><span class="name">Terminology alignment</span><a href="method.html">The method at a glance</a><a href="alignment-map.html">Alignment map</a><a href="use.html" aria-current="page">How to use it</a><a href="https://github.com/NickyHickman/terminology-alignment">Repository</a></nav>
+<main id="main">
+<p class="status"><b>Status: draft, not yet reviewed by @NickyHickman.</b> 4 December 2026. The prompts and the skill are drafts and have not yet been tested by a second group.</p>
+
+<header class="hero">
+<p class="eyebrow">How to use it</p>
+<h1>How to run a terminology alignment: three routes</h1>
+<p class="lede">The method is the same on each route: nine stages, five CSV files, and a check by a named person at the end of each stage. The routes differ in who reads and compares the sources: people, an AI assistant, or Claude with scripts.</p>
+<div class="routes">
+  <div class="card"><span class="n" aria-hidden="true">1</span><h2>By hand</h2><p>For groups with no AI tools. CSV templates you can open in any spreadsheet, a checklist for each stage, and the issue forms.</p><p><a class="btn primary" href="#hand">Start here: by hand</a></p></div>
+  <div class="card"><span class="n" aria-hidden="true">2</span><h2>With any AI assistant</h2><p>For anyone with a chat assistant. One prompt for each stage, ready to copy. Each says what to paste in, what you get back, and what a person must check.</p><p><a class="btn primary" href="#prompts">Start here: the prompt pack</a></p></div>
+  <div class="card"><span class="n" aria-hidden="true">3</span><h2>With Claude</h2><p>For people who use Claude Code or claude.ai. A skill that walks through the stages and stops for your check after each one.</p><p><a class="btn primary" href="#skill">Start here: the Claude skill</a></p></div>
+</div>
+<p class="small" style="margin-top:12px">New to the method? Read <a href="method.html">the method at a glance</a> first (five minutes), and look at <a href="alignment-map.html">an example map</a>.</p>
+</header>
+
+<section aria-labelledby="h-ex">
+<h2 id="h-ex">Start with the purpose</h2>
+<p class="sub">Every route starts at stage 0, which records what the alignment is for: interoperability, interworking, or alignment within a stack. The purpose decides which sources are compared and which results to read first. Two examples:</p>
+<div class="grid g2">
+<div class="card"><p class="eyebrow">Example A · interoperability across two stacks</p><h3>"Can our implementers work across both?"</h3>
+<p class="small">The Decentralized Trust Graph Working Group (DTGWG) and the KERI suite. This is the test run in this repository.</p>
+<ul class="small"><li><b>Purpose:</b> consistency inside DTG, and interoperability with KERI.</li><li><b>Own scope:</b> the DTG specifications. KERI's terms are recorded, not changed.</li><li><b>Slice:</b> two themes, "acting for others" and "the entity model".</li><li><b>Result to read first:</b> false friends, because they are where the two stacks could misread each other.</li></ul>
+<p><a href="alignment-map.html">See the map for this example</a></p></div>
+<div class="card"><p class="eyebrow">Example B · alignment within a stack · illustrative</p><h3>"Which terms are ours alone?"</h3>
+<p class="small">A task force writing one protocol specification, for example the Trust Registry Query Protocol (TRQP) Task Force in the ToIP Technology Stack Working Group.</p>
+<ul class="small"><li><b>Purpose:</b> find the terms unique to the task force's scope, which it must define and own, and the terms it should reuse from others.</li><li><b>Own scope:</b> the protocol specification.</li><li><b>Other scopes:</b> the glossaries and specifications it builds on.</li><li><b>Result to read first:</b> unique terms, then false friends.</li></ul>
+<p class="small">This is an illustration of how the method could be set up. It is not a statement of that task force's plans.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-hand" id="hand">
+<p class="eyebrow">Route 1</p>
+<h2 id="h-hand">By hand: templates, checklists and forms</h2>
+<h3>The five CSV files</h3>
+<p class="sub">Everything is kept in five linked CSV files. They open in Excel, Google Sheets or LibreOffice. Each button saves an empty file with the right column headings. The columns are explained in the <a href="https://github.com/NickyHickman/terminology-alignment/blob/main/data-model.md">data model</a>.</p>
+<div class="csv">
+<div class="card"><h4>sources.csv</h4><p class="small">The term library: one row per source</p><p><button type="button" class="dl" data-file="sources.csv" data-cols="source_id,title,scope,role,community,link,paths,version,hash,date_read,maturity,licence,extraction,derived_from">Save an empty sources.csv</button></p><code>source_id,title,scope,role,community,link,paths,version,hash,date_read,maturity,licence,extraction,derived_from</code></div><div class="card"><h4>terms.csv</h4><p class="small">The term library: one row per term in a source</p><p><button type="button" class="dl" data-file="terms.csv" data-cols="term_id,source_id,term,entry,definition,link,normative,req_count,notes">Save an empty terms.csv</button></p><code>term_id,source_id,term,entry,definition,link,normative,req_count,notes</code></div><div class="card"><h4>concepts.csv</h4><p class="small">Your run: one row per concept</p><p><button type="button" class="dl" data-file="concepts.csv" data-cols="concept_id,label,cluster,theme,anchor,kind_values,coverage_values,condition_flags,attribution_values,reference,impacts,priority,glossary_state,term_status,owner,action,issue,notes">Save an empty concepts.csv</button></p><code>concept_id,label,cluster,theme,anchor,kind_values,coverage_values,condition_flags,attribution_values,reference,impacts,priority,glossary_state,term_status,owner,action,issue,notes</code></div><div class="card"><h4>characteristics.csv</h4><p class="small">Your run: one row per term, as read for a concept</p><p><button type="button" class="dl" data-file="characteristics.csv" data-cols="concept_id,term_id,kind,coverage,conditions,attribution,evidence">Save an empty characteristics.csv</button></p><code>concept_id,term_id,kind,coverage,conditions,attribution,evidence</code></div><div class="card"><h4>mappings.csv</h4><p class="small">Your run: one row per link from a term to a concept</p><p><button type="button" class="dl" data-file="mappings.csv" data-cols="concept_id,term_id,word,relation,deviation,differs_on,answer,severity,override,override_reason,note,checked_by">Save an empty mappings.csv</button></p><code>concept_id,term_id,word,relation,deviation,differs_on,answer,severity,override,override_reason,note,checked_by</code></div>
+</div>
+<p class="small" id="csv-msg" role="status" style="margin-top:8px"></p>
+<p class="small">Three columns in <code>mappings.csv</code> are worked out by rule, not judged: relation, answer and severity. The rule is on <a href="method.html#h-m">the method page</a>.</p>
+
+<h3 style="margin-top:24px">A checklist for each stage</h3>
+<p class="sub">Open a stage, do the work, and tick each line before the named person signs it off. The ticks are not saved: print the page, or copy the list into your own notes.</p>
+<details class="stage"><summary>Stage 0: Purpose and slice <span class="l">What the alignment is for, which scopes, which part of the vocabulary, who will use the map.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>The purpose is written down: integration, interworking, interoperability, or consistency within a stack.</span></label></li><li><label><input type="checkbox"> <span>Every scope is named, and one is marked as your own.</span></label></li><li><label><input type="checkbox"> <span>The slice is described by theme, not by a list of words.</span></label></li><li><label><input type="checkbox"> <span>The people who will use the map are named.</span></label></li><li><label><input type="checkbox"> <span>There is a version cut-off date.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> That the purpose and slice are right, and which scope is your own. Nothing else can start until this is agreed.</p></div></details><details class="stage"><summary>Stage 1: Sources <span class="l">Every relevant source, each pinned to an exact version.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>Every specification in your own scope is listed, including the umbrella specification.</span></label></li><li><label><input type="checkbox"> <span>Your group&#x27;s own papers, tools, registries and task-force outputs are listed.</span></label></li><li><label><input type="checkbox"> <span>Existing glossaries at every level are listed (group, organisation, wider community).</span></label></li><li><label><input type="checkbox"> <span>For work across scopes: the other community&#x27;s specifications and its glossaries.</span></label></li><li><label><input type="checkbox"> <span>Documents your sources build on are listed as reference sources.</span></label></li><li><label><input type="checkbox"> <span>Each source is pinned: a commit (what main pointed to at the cut-off), a version number, or a date plus a hash of the copy read.</span></label></li><li><label><input type="checkbox"> <span>Where one glossary copies another, the dependency is recorded.</span></label></li><li><label><input type="checkbox"> <span>Anything you could not reach, or chose to leave out, is recorded with the reason.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> That nothing important is missing (look for the umbrella specification and your own tools), and that every version is exact.</p></div></details><details class="stage"><summary>Stage 2: Rules <span class="l">Impacts, priority rules and quoting rules, agreed before anything is scored.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>The impacts of divergence are listed, taken from the purpose.</span></label></li><li><label><input type="checkbox"> <span>Scoring is agreed: 0 no effect, 1 possible, 2 shown by a quoted requirement, field or definition.</span></label></li><li><label><input type="checkbox"> <span>The priority rules are agreed (P1, P2, P3), and the group can raise a concept by a recorded decision.</span></label></li><li><label><input type="checkbox"> <span>The quoting order is agreed: defining sentence, then requirement sentence, then first use.</span></label></li><li><label><input type="checkbox"> <span>Any extra columns are listed.</span></label></li><li><label><input type="checkbox"> <span>A named person checks each stage.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> That the impacts are the ones your group cares about. Agree them before any scoring, so that priorities can be explained later.</p></div></details><details class="stage"><summary>Stage 3: Extract <span class="l">Each source&#x27;s terms, quoted, with location and version.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>Each source&#x27;s defined terms are in terms.csv, quoted exactly.</span></label></li><li><label><input type="checkbox"> <span>Where a source only uses a word, the quote follows the quoting order.</span></label></li><li><label><input type="checkbox"> <span>Every row has a link to the exact place, at the version read.</span></label></li><li><label><input type="checkbox"> <span>The entry kind is recorded: defined, imported, linked, used in the text, or a field name.</span></label></li><li><label><input type="checkbox"> <span>Requirement sentences are counted.</span></label></li><li><label><input type="checkbox"> <span>The quotes have been checked for anything unsafe to publish.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> Spot-check quotes against the source, word for word. Check that body-text quotes are fair. Remove anything unsafe to publish.</p></div></details><details class="stage"><summary>Stage 4: Crosswalk <span class="l">Group terms by concept; record the word axis and each term&#x27;s characteristics.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>Terms are grouped by concept, not by spelling: one concept per meaning.</span></label></li><li><label><input type="checkbox"> <span>One word with two meanings is in two concepts.</span></label></li><li><label><input type="checkbox"> <span>Each term has its word axis: same, variant or different.</span></label></li><li><label><input type="checkbox"> <span>Each term has its four characteristics, read from its quote only, with ? where the quote does not say.</span></label></li><li><label><input type="checkbox"> <span>Each concept has a provisional reference meaning, or is marked open.</span></label></li><li><label><input type="checkbox"> <span>Terms searched for and not found are recorded as No counterpart, naming the sources searched.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> That the grouping is by meaning. That no characteristic was read into a quote that does not say it. This is the stage where an assistant is most tempted to guess.</p></div></details><details class="stage"><summary>Stage 5: Anchor <span class="l">For the key concepts, agree the characteristics, their values and your own reference meaning; derive the relations.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>The few concepts everything else rests on are named.</span></label></li><li><label><input type="checkbox"> <span>For each, the characteristics and their allowed values are agreed.</span></label></li><li><label><input type="checkbox"> <span>Each has your scope&#x27;s reference values, or is marked open with the options set out.</span></label></li><li><label><input type="checkbox"> <span>Each anchor is marked agreed-by-sources or agreed-by-group, with a link to the decision.</span></label></li><li><label><input type="checkbox"> <span>Relations are derived again for every concept that depends on an anchor.</span></label></li><li><label><input type="checkbox"> <span>Any override of a derived relation has a reason.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> The anchor decisions belong to the group, not to an assistant. Then check a sample of derived relations by hand against the rules.</p></div></details><details class="stage"><summary>Stage 6: Prioritise <span class="l">Score concepts against the impacts; false friends at interfaces and in requirements first.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>Each concept is scored 0, 1 or 2 on each impact, and each 2 points to a quote.</span></label></li><li><label><input type="checkbox"> <span>The priority rules are applied as agreed.</span></label></li><li><label><input type="checkbox"> <span>Concepts are grouped into clusters that can be worked on together.</span></label></li><li><label><input type="checkbox"> <span>Any concept the group raised has a recorded decision.</span></label></li><li><label><input type="checkbox"> <span>There is a short priorities note: what the high-priority concepts are, and why.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> Whether harm is under-weighted: a rule based on requirement sentences can miss concepts where harm is possible but rarely written as a requirement.</p></div></details><details class="stage"><summary>Stage 7: Propose homes <span class="l">One owning group per term, within your own scope.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>This is done for your own scope only.</span></label></li><li><label><input type="checkbox"> <span>Each concept has an owning group (a group, never a person).</span></label></li><li><label><input type="checkbox"> <span>Each has a scope: group-wide, one layer, or a wider glossary.</span></label></li><li><label><input type="checkbox"> <span>Each has a draft action.</span></label></li><li><label><input type="checkbox"> <span>Each proposed owner has accepted or rejected.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> Each proposed owner decides whether to accept. An assistant can only propose.</p></div></details><details class="stage"><summary>Stage 8: Publish <span class="l">Build the map, the register and a SKOS export, and share them through the group&#x27;s own process.</span></summary><div class="in"><ul class="chk"><li><label><input type="checkbox"> <span>The map, the register and the export are built from the CSV files, not edited by hand.</span></label></li><li><label><input type="checkbox"> <span>Everything not yet reviewed is labelled as such, in words.</span></label></li><li><label><input type="checkbox"> <span>The map says where AI assistance was used.</span></label></li><li><label><input type="checkbox"> <span>Names are GitHub handles; there are no local paths or private material.</span></label></li><li><label><input type="checkbox"> <span>It is shared through the group&#x27;s own process: a Discussion first, then a pull request.</span></label></li></ul><p class="small" style="margin:8px 0 0"><b>The person checking looks for:</b> Open the map and read the top as a newcomer would. Check that the headline findings are true to the data before sharing.</p></div></details>
+
+<h3 style="margin-top:24px">The issue forms, for changes after the baseline</h3>
+<div class="grid g4">
+  <div class="card"><h4>Add a term</h4><p class="small">Term, definition, why it is needed, scope, proposed owner, and the searches you made for clashes.</p></div>
+  <div class="card"><h4>Amend a term</h4><p class="small">Current and proposed text, whether the change is editorial or substantive, and where the term is used.</p></div>
+  <div class="card"><h4>Retire a term</h4><p class="small">What to use instead, why, which documents to update, and a retirement date.</p></div>
+  <div class="card"><h4>Add a source</h4><p class="small">A new specification or community, with its exact version.</p></div>
+</div>
+<p style="margin-top:12px"><a class="btn" href="https://github.com/NickyHickman/terminology-alignment/issues/new/choose">Try the forms in the repository</a></p>
+<p class="small">The forms there are set up for DTG as an example, and issues in that repository change nothing elsewhere. To use them in your own repository, copy the four form files and change the list of owning groups.</p>
+</section>
+
+<section aria-labelledby="h-prompts" id="prompts">
+<p class="eyebrow">Route 2</p>
+<h2 id="h-prompts">With any AI assistant: the prompt pack</h2>
+<ol class="steps">
+<li><b>Copy the stage's prompt</b> into your assistant, and paste your material where it says [PASTE].</li>
+<li><b>Save what comes back</b> as rows in the CSV files from route 1.</li>
+<li><b>A named person checks it</b> against the list for that stage, and records who checked and when.</li>
+<li><b>Only then</b> go on to the next stage, with the checked output as the next input.</li>
+</ol>
+<details class="stage"><summary>The rules every prompt carries <span class="l">Each prompt ends with these, so each one works on its own</span></summary><div class="in"><p class="rules">RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</p></div></details>
+<p class="sub" style="margin-top:14px">An assistant speeds up the reading and comparing. Its output can contain errors, such as a reworded quote, or a meaning that the source does not state. The check after each stage is there to find them.</p>
+<details class="stage"><summary>Stage 0: Purpose and slice <span class="l">What the alignment is for, which scopes, which part of the vocabulary, who will use the map.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>A few sentences about your group, the other groups or stacks you work with, and why you want to align.</div><div><b>You get back</b>A one-page purpose note: purpose, scopes (yours marked), slice by theme, users of the map, cut-off date, and open questions.</div><div class="h"><b>A person must check</b>That the purpose and slice are right, and which scope is your own. Nothing else can start until this is agreed.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p0" data-name="Stage 0: Purpose and slice">Copy the prompt<span class="vh"> for Stage 0: Purpose and slice</span></button></div><pre id="p0" tabindex="0" aria-label="Prompt text: Stage 0: Purpose and slice">You are helping a working group start a terminology alignment. The question the method answers is &quot;Do we understand each other?&quot;: where do groups use the same word with different meanings (false friends), different words for the same meaning (synonyms), share word and meaning (agreed), or have terms nobody else has (unique)?
+
+This is stage 0: purpose and slice.
+
+Here is what I can tell you about us:
+[PASTE: who your group is, which other groups, specifications or stacks you need to work with, and why]
+
+Write a one-page purpose note with these headings:
+- What the alignment is for (integration, interworking, interoperability, or consistency within a stack)
+- Scopes involved, and which one is our own
+- The slice: the part of the vocabulary to work on first, described by THEME (for example &quot;acting for others&quot;), not by a list of words
+- Who will use the map
+- Version cut-off date
+- Questions you need me to answer
+
+Do not invent facts about the groups. Where I have not told you something, ask.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Stage 1: Sources <span class="l">Every relevant source, each pinned to an exact version.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>The agreed purpose note, plus the links or documents you already know about.</div><div><b>You get back</b>Rows for sources.csv, and a list of sources it could not reach or left out.</div><div class="h"><b>A person must check</b>That nothing important is missing (look for the umbrella specification and your own tools), and that every version is exact.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p1" data-name="Stage 1: Sources">Copy the prompt<span class="vh"> for Stage 1: Sources</span></button></div><pre id="p1" tabindex="0" aria-label="Prompt text: Stage 1: Sources">This is stage 1 of a terminology alignment: sources.
+
+Purpose note (agreed):
+[PASTE the stage 0 purpose note]
+
+Sources I already know of:
+[PASTE links, titles, versions or dates]
+
+Using this checklist, list every source relevant to the purpose and slice:
+- every specification in our own scope, including the umbrella specification
+- our group&#x27;s own papers, tools, registries and task-force outputs
+- existing glossaries at every level
+- for other scopes: that community&#x27;s specifications AND glossaries
+- documents our sources build on, as reference sources
+A source is a document or repository its community maintains as a statement of meaning or of requirements. Templates, generated copies and discussions are not sources.
+
+Return rows for sources.csv with these columns:
+source_id,title,scope,role,community,link,paths,version,hash,date_read,maturity,licence,extraction,derived_from
+- role is one of: own-scope, other-scope, library, reference
+- extraction is one of: spec-up-t, respec, markdown, body-text, manual
+- version: write ? unless I gave you the exact version, commit or date. Do not guess versions.
+
+Then list: sources you think exist but I have not given you, and anything you left out, with the reason.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Stage 2: Rules <span class="l">Impacts, priority rules and quoting rules, agreed before anything is scored.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>The purpose note.</div><div><b>You get back</b>A short rules note: impacts, scoring, priority rules, quoting order, who checks.</div><div class="h"><b>A person must check</b>That the impacts are the ones your group cares about. Agree them before any scoring, so that priorities can be explained later.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p2" data-name="Stage 2: Rules">Copy the prompt<span class="vh"> for Stage 2: Rules</span></button></div><pre id="p2" tabindex="0" aria-label="Prompt text: Stage 2: Rules">This is stage 2 of a terminology alignment: rules. They are agreed before anything is scored.
+
+Purpose note:
+[PASTE the stage 0 purpose note]
+
+Draft a rules note with:
+1. Impacts of divergence: three to six ways a difference in meaning could hurt this purpose (for example conformance testing, interoperability between components, responsibility and attribution). Number them I1, I2, and so on, each with a plain name.
+2. Scoring: each concept scores 0 (no effect), 1 (possible) or 2 (shown by a quoted requirement, field or definition) on each impact.
+3. Priority rules. Start from these and adjust to the purpose:
+   - P1: a high or medium false friend that scores 2 on any impact, at an interface or in a requirement sentence
+   - P2: any other score of 2, or a low false friend
+   - P3: everything else
+   The group may raise a concept by a recorded decision.
+4. Quoting order for terms with no definition: the defining sentence, then a requirement sentence, then the first use. Not more than two quotes per term per source.
+5. Who checks each stage (leave as a blank for me to fill in with a GitHub handle).
+
+Keep it to one page. Mark it &quot;draft, not yet reviewed&quot;.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Stage 3: Extract <span class="l">Each source&#x27;s terms, quoted, with location and version.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>One source at a time: its row from sources.csv, and the text of its glossary or the relevant sections. Also the slice and the quoting order.</div><div><b>You get back</b>Rows for terms.csv for that source.</div><div class="h"><b>A person must check</b>Spot-check quotes against the source, word for word. Check that body-text quotes are fair. Remove anything unsafe to publish.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p3" data-name="Stage 3: Extract">Copy the prompt<span class="vh"> for Stage 3: Extract</span></button></div><pre id="p3" tabindex="0" aria-label="Prompt text: Stage 3: Extract">This is stage 3 of a terminology alignment: extract. Do ONE source at a time.
+
+The slice (themes): [PASTE]
+Quoting order: the defining sentence, then a requirement sentence, then the first use. At most two quotes per term.
+This source&#x27;s row from sources.csv: [PASTE]
+The source text (its terms section, and any sections that use the slice&#x27;s words):
+[PASTE]
+
+Find every term in this source that belongs to the slice. Return rows for terms.csv:
+term_id,source_id,term,entry,definition,link,normative,req_count,notes
+- term_id is &lt;source_id&gt;:&lt;term&gt;, lower case, hyphens for spaces
+- entry is one of: def (defined), tref (imported from another glossary), xref (linked), body (only used in the text), field (a data field name)
+- definition holds the source&#x27;s EXACT words, copied character for character. Keep it short. Never tidy, shorten in the middle, or reword a quote
+- link points to the exact place if I gave you one; otherwise write the section heading in notes and leave link as ?
+- normative is yes or no
+- req_count: the number of sentences in normative text that use the term with MUST, MUST NOT, REQUIRED, SHALL, SHOULD, SHOULD NOT, RECOMMENDED, MAY or OPTIONAL in capitals. Write ? if you cannot count from what I pasted
+
+If the source uses a slice word but never defines it, say so in notes (&quot;used, not defined&quot;).
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Stage 4: Crosswalk <span class="l">Group terms by concept; record the word axis and each term&#x27;s characteristics.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>All the terms.csv rows for the slice (or one theme at a time if there are many).</div><div><b>You get back</b>Rows for concepts.csv, characteristics.csv and mappings.csv (word axis only at this point).</div><div class="h"><b>A person must check</b>That the grouping is by meaning. That no characteristic was read into a quote that does not say it. This is the stage where an assistant is most tempted to guess.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p4" data-name="Stage 4: Crosswalk">Copy the prompt<span class="vh"> for Stage 4: Crosswalk</span></button></div><pre id="p4" tabindex="0" aria-label="Prompt text: Stage 4: Crosswalk">This is stage 4 of a terminology alignment: crosswalk.
+
+terms.csv rows for the slice:
+[PASTE]
+Our own scope is: [NAME]
+
+Step 1. Group the terms by CONCEPT, not by spelling: one concept per meaning. If one word is used with two meanings, it belongs to two concepts.
+Step 2. For each concept propose a provisional reference: the term_id of the most-used definition in our own scope, or the word open if our sources disagree.
+Step 3. For each term, read four characteristics FROM ITS QUOTE ONLY:
+- kind: what sort of thing it is, or what is passed
+- coverage: who or what it applies to (from the definition, not from examples)
+- conditions: under what conditions, as short flags. Put flags that can disagree into a group, written group:value (for example mech:credential, hops:single)
+- attribution: whose act it counts as, or who answers for it
+Use short lower-case values with hyphens. Use the same value for the same idea across terms. Write ? where the quote does not say. A quote that only uses the word, and says nothing about its meaning, gets ? for all four.
+Step 4. Word axis: compare each term&#x27;s word with the reference term&#x27;s word: same, variant (inflection, compound, abbreviation, spelling) or different.
+
+Return three CSV blocks:
+concepts.csv: concept_id,label,cluster,theme,anchor,kind_values,coverage_values,condition_flags,attribution_values,reference,notes
+  (concept_id is &lt;RUN&gt;-&lt;number&gt;, for example [RUN PREFIX]-001; anchor is no for now; list the values you used, separated by semicolons)
+characteristics.csv: concept_id,term_id,kind,coverage,conditions,attribution,evidence
+  (evidence is the number of characteristics that are not ?)
+mappings.csv: concept_id,term_id,word,note,checked_by
+
+Do not give any relation or label yet. That is derived at stage 5.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Stage 5: Anchor <span class="l">For the key concepts, agree the characteristics, their values and your own reference meaning; derive the relations.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>concepts.csv, characteristics.csv and mappings.csv from stage 4, with the group&#x27;s decisions on the anchors.</div><div><b>You get back</b>Completed mappings.csv rows: relation, deviation, differs_on, answer, severity.</div><div class="h"><b>A person must check</b>The anchor decisions belong to the group, not to an assistant. Then check a sample of derived relations by hand against the rules.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p5" data-name="Stage 5: Anchor">Copy the prompt<span class="vh"> for Stage 5: Anchor</span></button></div><pre id="p5" tabindex="0" aria-label="Prompt text: Stage 5: Anchor">This is stage 5 of a terminology alignment: anchor, and derive the relations.
+
+concepts.csv: [PASTE]
+characteristics.csv: [PASTE]
+mappings.csv so far: [PASTE]
+Decisions my group has made about reference meanings: [PASTE, or &quot;none yet&quot;]
+
+Part A. Name the few concepts everything else rests on (the anchors). For each, set out the options for our reference meaning as a short table of characteristic values. Do NOT choose for us. Mark each anchor agreed-by-sources only if every source in our own scope already has the same characteristics.
+
+Part B. Derive the relation for every mapping whose concept has a reference (not open).
+
+HOW TO DERIVE THE RELATION (apply mechanically, in this order, comparing a term&#x27;s characteristics with the reference&#x27;s)
+1. kind differs -&gt; Related
+2. otherwise, kind is ? on either side -&gt; &quot;Differs (kind unknown)&quot; if anything else differs, else &quot;Insufficient evidence&quot;
+3. otherwise, coverage differs -&gt; Broader or Narrower (from which coverage contains the other), or Related if neither contains the other
+4. otherwise, conditions or attribution differ -&gt; Close match  (condition flags differ only when two flags in the same group disagree, such as mech:credential and mech:access-control-entry)
+5. otherwise -&gt; Exact match if three or more characteristics are known, else &quot;Consistent (partial evidence)&quot;
+A ? never counts as a difference. deviation = how many characteristics differ. differs_on = which ones.
+
+ANSWER
+- word same or variant + Exact, Close or Consistent -&gt; agreed
+- word same or variant + Broader, Narrower, Related or Differs (kind unknown) -&gt; false-friend
+- word different + Exact, Close or Consistent -&gt; synonym
+- word different + Broader, Narrower or Related -&gt; unrelated
+- No counterpart -&gt; unique
+- Insufficient evidence -&gt; unknown
+
+SEVERITY of a false friend: high if the kind differs or deviation is 3 or more; medium if coverage differs; low otherwise.
+
+Return mappings.csv:
+concept_id,term_id,word,relation,deviation,differs_on,answer,severity,override,override_reason,note,checked_by
+Leave override and override_reason empty: only a person overrides. For concepts whose reference is open, leave relation empty and say so in note.
+
+Show your working for three rows, so that I can check you applied the rules and did not judge by feel.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Stage 6: Prioritise <span class="l">Score concepts against the impacts; false friends at interfaces and in requirements first.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>The rules note, concepts.csv, mappings.csv, and the req_count column from terms.csv.</div><div><b>You get back</b>impacts and priority for each concept, and a one-page priorities note.</div><div class="h"><b>A person must check</b>Whether harm is under-weighted: a rule based on requirement sentences can miss concepts where harm is possible but rarely written as a requirement.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p6" data-name="Stage 6: Prioritise">Copy the prompt<span class="vh"> for Stage 6: Prioritise</span></button></div><pre id="p6" tabindex="0" aria-label="Prompt text: Stage 6: Prioritise">This is stage 6 of a terminology alignment: prioritise.
+
+Rules note (impacts, scoring, priority rules): [PASTE]
+concepts.csv: [PASTE]
+mappings.csv: [PASTE]
+terms.csv (term_id, definition, req_count): [PASTE]
+
+For each concept:
+1. Score each impact 0 (no effect), 1 (possible) or 2. Give a 2 ONLY when you can point to a quoted requirement, field or definition; name the term_id that shows it.
+2. Apply the priority rules exactly as written in the rules note.
+3. Suggest a cluster: a group of related concepts that can be worked on together.
+
+Return:
+concept_id,impacts,priority,cluster,evidence_for_2s
+(impacts written like I1=2;I2=1;I3=0)
+
+Then write a priorities note of at most one page: the P1 concepts in plain words, and why each matters. Add a list headed &quot;Possible harm, low score&quot;: concepts where a difference could hurt people but few requirement sentences mention it, so that the group can decide whether to raise them. Do not raise them yourself.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Stage 7: Propose homes <span class="l">One owning group per term, within your own scope.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>concepts.csv, mappings.csv, and a list of the groups in your scope and what each is responsible for.</div><div><b>You get back</b>owner, scope and draft action for each concept in your own scope.</div><div class="h"><b>A person must check</b>Each proposed owner decides whether to accept. An assistant can only propose.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p7" data-name="Stage 7: Propose homes">Copy the prompt<span class="vh"> for Stage 7: Propose homes</span></button></div><pre id="p7" tabindex="0" aria-label="Prompt text: Stage 7: Propose homes">This is stage 7 of a terminology alignment: propose homes. This applies to OUR OWN SCOPE only. Do not propose changes to another community&#x27;s terms.
+
+Groups in our scope, and what each is responsible for: [PASTE]
+concepts.csv: [PASTE]
+mappings.csv: [PASTE]
+
+For each concept that has terms in our own scope, propose:
+- owner: the group that should define and maintain it (always a group, never a person)
+- term scope: group-wide, one layer or task force, or a wider glossary
+- action: one sentence, for example &quot;define once in X and link from Y&quot;, &quot;choose between meanings A and B&quot;, &quot;retire in favour of Z&quot;
+- glossary_state: Current, Out of date, Missing or Retire
+
+Return:
+concept_id,owner,term_scope,glossary_state,action
+Where two groups could reasonably own a term, name both and say what would decide it. These are proposals: each owner accepts or rejects.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Stage 8: Publish <span class="l">Build the map, the register and a SKOS export, and share them through the group&#x27;s own process.</span></summary><div class="in"><div class="io"><div><b>Paste in</b>All five CSV files, and the map data shape (map-data-schema.md).</div><div><b>You get back</b>One map-data.json file to load into the alignment map page.</div><div class="h"><b>A person must check</b>Open the map and read the top as a newcomer would. Check that the headline findings are true to the data before sharing.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p8" data-name="Stage 8: Publish">Copy the prompt<span class="vh"> for Stage 8: Publish</span></button></div><pre id="p8" tabindex="0" aria-label="Prompt text: Stage 8: Publish">This is stage 8 of a terminology alignment: publish. Turn the CSV files into ONE JSON file for the alignment map page.
+
+sources.csv: [PASTE]
+terms.csv: [PASTE]
+concepts.csv: [PASTE]
+characteristics.csv: [PASTE]
+mappings.csv: [PASTE]
+The JSON shape (map-data-schema.md): [PASTE]
+
+Build map-data.json in exactly that shape:
+- one entry per source, one per concept, and under each concept one mapping per mappings.csv row, joined to its term (quote, link, entry) and its characteristics
+- copy every quote character for character
+- copy checked_by as it is. Do not mark anything as reviewed
+- in about.status write: &quot;AI draft, not yet reviewed by [HANDLE]&quot; and today&#x27;s date in about.date
+
+Then draft, separately and clearly marked as a draft for a person to rewrite:
+- about.headline: one sentence that states the main finding as an argument
+- about.findings: up to five findings in plain words, each naming its concept_id. Every finding must be traceable to rows in the data; quote the row&#x27;s term_ids after each one
+
+Return the JSON in one code block. Change nothing else in the data.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><h3 style="margin-top:20px">After the baseline</h3><details class="stage"><summary>Add a source (maintain) <span class="l"></span></summary><div class="in"><div class="io"><div><b>Paste in</b>The new source&#x27;s text and details, plus your current concepts.csv and characteristics.csv.</div><div><b>You get back</b>A sources.csv row, terms.csv rows, and mappings to existing concepts.</div><div class="h"><b>A person must check</b>Whether any new concept is really new. Within your own scope, raise false friends as Add or Amend issues.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p-add-source" data-name="Add a source (maintain)">Copy the prompt<span class="vh"> for Add a source (maintain)</span></button></div><pre id="p-add-source" tabindex="0" aria-label="Prompt text: Add a source (maintain)">We are maintaining a terminology alignment. A new source has arrived.
+
+The new source (title, community, link, exact version or date): [PASTE]
+Its text (terms section and relevant sections): [PASTE]
+Our current concepts.csv: [PASTE]
+Our current characteristics.csv (so that you reuse the same values): [PASTE]
+
+1. Return a sources.csv row for it.
+2. Extract its terms as terms.csv rows, quoted exactly.
+3. Map each term to an EXISTING concept where one fits. Propose a new concept only where none fits, and say why.
+4. Record each term&#x27;s word axis and four characteristics, from its quote only, with ? where the quote does not say. Reuse existing values.
+5. List any term that uses the same word as one of ours with a different kind or coverage: these are possible false friends.
+
+Use the standard columns for each file.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details><details class="stage"><summary>Re-check a source (maintain) <span class="l"></span></summary><div class="in"><div class="io"><div><b>Paste in</b>The term rows you hold for the source, and the same sections at the new version.</div><div><b>You get back</b>A list of what changed, with old and new quotes side by side.</div><div class="h"><b>A person must check</b>Whether each change is editorial or substantive. A change is substantive if it changes a characteristic, or anything a conformance test could check.</div></div><div class="copyrow"><button type="button" class="copy" data-copy="p-recheck" data-name="Re-check a source (maintain)">Copy the prompt<span class="vh"> for Re-check a source (maintain)</span></button></div><pre id="p-recheck" tabindex="0" aria-label="Prompt text: Re-check a source (maintain)">We are re-checking a source in a terminology alignment.
+
+Our terms.csv rows for this source (from the old version): [PASTE]
+The same sections at the new version (state the version): [PASTE]
+
+Compare each quote with the new text, word for word. Return a table:
+term_id, status (unchanged, changed, removed, new), old quote, new quote
+For each changed term, say which characteristic (kind, coverage, conditions, attribution) the change could affect, or &quot;none: wording only&quot;. Do not decide whether it is substantive; flag it for a person.
+
+RULES (keep to all of them)
+1. Quote, don&#x27;t paraphrase. Every statement about a source gives the source&#x27;s exact words, where they are (a link or section), and which version you read.
+2. Where a source says nothing, write ? . Do not guess, and do not fill gaps from general knowledge.
+3. Mark every row you produce: checked_by = not yet reviewed. Only a person changes that.
+4. Use GitHub handles, not people&#x27;s names. No local file paths, no private material.
+5. Return CSV with exactly the columns asked for, header row first, inside one code block. Put double quotes round any value that holds a comma, a quote mark or a line break.
+6. Work only from what I paste in. If you need something that is missing, ask for it.
+7. When this stage is done, STOP. End with the heading &quot;For a person to check&quot; and a short list. Do not start the next stage.</pre></div></details>
+<p class="small" id="copy-msg" role="status"></p>
+<p class="small">The same prompts are in one file, <code>generic-prompts.md</code>, in the repository.</p>
+</section>
+
+<section aria-labelledby="h-skill" id="skill">
+<p class="eyebrow">Route 3</p>
+<h2 id="h-skill">With Claude: the terminology-alignment skill</h2>
+<div class="card k-ma" style="border-width:1.5px;margin-bottom:14px"><p><b>Not yet published.</b> The skill is a draft. Its scripts are being added and tested. This section describes what it will do.</p></div>
+<div class="grid g2">
+<div>
+<h3>What it does</h3>
+<ul>
+<li>Walks through the nine baseline stages in order, and the maintain tasks afterwards.</li>
+<li>Uses scripts for the repeatable parts: extracting terms from machine-readable sources, working out the word comparison, deriving relations from characteristics, and building the map.</li>
+<li>Reads and compares definitions, quoting every source and writing "not stated" where a source is silent.</li>
+<li>Stops at the end of every stage and asks you to check, before it goes on.</li>
+<li>Marks everything it writes "not yet reviewed" until you say otherwise.</li>
+</ul>
+</div>
+<div>
+<h3>How to install it</h3>
+<p class="small">To be confirmed when the skill is published.</p>
+<ul>
+<li><b>Claude Code:</b> copy the <code>terminology-alignment</code> skill folder into your project's skills folder.</li>
+<li><b>claude.ai:</b> add the packaged skill file in your skill settings, if your plan and organisation allow it.</li>
+</ul>
+<h3>A first prompt to try</h3>
+<div class="copyrow"><button type="button" class="copy" data-copy="skill-first">Copy the first prompt</button></div>
+<pre id="skill-first">Use the terminology-alignment skill.
+
+We are [YOUR GROUP]. We need to work with [THE OTHER GROUPS, SPECIFICATIONS OR STACKS].
+We want to know: [YOUR QUESTION, for example "which terms are unique to our scope?" or "where do we use the same word with a different meaning?"].
+
+Start at stage 0, purpose and slice. Stop for my check at the end of each stage.</pre>
+</div>
+</div>
+</section>
+
+</main>
+<footer><p><b>AI transparency.</b> This page was drafted by an AI system, Claude Fable 5.2 (Anthropic), acting as author of the draft, from the method documents and the test-run data. @NickyHickman is the editor and the author of record. Stated in line with Regulation (EU) 2024/1689 (the EU AI Act), Article 50.</p><p>Informative only. Nothing here is agreed by any working group. Documents and data: CC BY 4.0, as in the repository. Quotes from sources stay under their own licences.</p></footer>
+</div>
+<script>
+(function(){
+function say(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button.copy");
+  if(b){var pre=document.getElementById(b.getAttribute("data-copy")),t=pre.textContent,name=b.getAttribute("data-name")||"The prompt";
+    var done=function(){say("copy-msg",name+" was copied.");var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o},1600)};
+    var fall=function(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");done()}catch(x){say("copy-msg","Select the text and copy it by hand.")}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fall)}else fall();
+    return}
+  var d=e.target.closest("button.dl");
+  if(d){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([d.getAttribute("data-cols")+"\r\n"],{type:"text/csv"}));a.download=d.getAttribute("data-file");document.body.appendChild(a);a.click();a.remove();say("csv-msg",d.getAttribute("data-file")+" was saved.")}
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+ "about": {
+  "status": "AI draft, not yet reviewed by @NickyHickman. Example output of method v0.1. Three concepts (principal, delegation and controller) are also compared on characteristics, as in method v0.2.",
+  "headline": "Test run result: \"principal\", \"delegation\" and \"authority\" are used with different meanings across the DTG documents and the KERI suite. These are the terms to discuss first.",
+  "lede": "This is a test run of the terminology alignment method on two themes of the Decentralized Trust Graph (DTG) vocabulary: acting for others, and the entity model. DTG sources are compared with each other, for alignment within DTG, and with the KERI suite, for interoperability. The page is an example of the method's output. It is not a statement of what any group means.",
+  "findings": [
+   {
+    "title": "Principal: four meanings in the DTG documents",
+    "concept_id": "TA-011",
+    "text": "VTI specification: whoever a verifiable trust agent represents, including a software agent. White paper: the ultimate controller, who bears responsibility. VSC registry: the person the data is about. Trust Tasks registry: the authenticated caller. Why it matters: a requirement about a principal applies to a different party in each document. To discuss: one DTG meaning."
+   },
+   {
+    "title": "Delegation: the VTI and Credentials specifications define it differently",
+    "concept_id": "TA-012",
+    "text": "VTI passes permissions through an access control entry. Credentials passes the power to act in someone's name through a credential. The two differ on kind, coverage and mechanism, so this is a high-severity false friend within one scope. Why it matters: the two specifications cannot both be conformed to under one meaning. To discuss: reconcile the two, or name them as two terms."
+   },
+   {
+    "title": "Delegation: the KERI suite uses the word for a different concept",
+    "concept_id": "TA-012",
+    "text": "In the KERI suite, delegation is control of an identifier, passed through the key event log. It is not the power to act for someone. Why it matters: interoperability between DTG and KERI. To record: the two are not equivalent; ACDC chains of authority are closer to VTI's delegate than to the Credentials delegation credential."
+   },
+   {
+    "title": "Entity and party: each is defined in terms of the other",
+    "concept_id": "TA-002",
+    "text": "Credentials defines an entity as a party, and Trust Tasks defines a party as an entity. Both are wider than the ToIP Main Glossary, which DTG imports and in which a thing cannot be a party. Why it matters: a requirement about parties covers more in DTG than the same sentence does under the imported glossary. To discuss: whether devices, services and agents can be parties."
+   },
+   {
+    "title": "Authority: used in requirements, defined in no DTG source",
+    "concept_id": "TA-013",
+    "text": "The test run counted 145 requirement sentences in the VTI specification that use the word. No DTG source defines it. Why it matters: those requirements cannot be tested consistently without a definition. To discuss: a DTG definition and its owner."
+   }
+  ],
+  "scope_labels": {
+   "dtg": "DTG",
+   "keri": "KERI suite",
+   "toip": "ToIP",
+   "essif-lab": "eSSIF-Lab",
+   "w3c": "W3C"
+  },
+  "theme_labels": {
+   "acting-for": "Acting for others",
+   "entity-model": "The entity model"
+  },
+  "impact_labels": {
+   "I1": "Conformance and assurance testing",
+   "I2": "Interoperability between components",
+   "I3": "Responsibility and attribution",
+   "I4": "Mapping to other stacks",
+   "I5": "One reference for developers"
+  },
+  "default_pair": [
+   "source:dtg-vti-spec",
+   "scope:keri"
+  ]
+ },
+ "source_short": {
+  "dtg-vti-spec": "VTI specification",
+  "dtg-cred-spec": "Credentials specification",
+  "dtg-trust-tasks-spec": "Trust Tasks specification",
+  "dtg-trust-tasks-registry": "Trust Tasks registry",
+  "dtg-zkp-spec": "ZKP specification",
+  "dtg-zkp-tf": "ZKP Task Force outputs",
+  "dtg-vsc-registry": "VSC registry",
+  "dtg-htx-taxonomy": "HTX taxonomy",
+  "dtg-rahp-toolkit": "RAHP toolkit",
+  "dtg-architecture-baseline": "Architecture baseline",
+  "dtg-glossary-gdoc": "DTG Glossary (January 2026)",
+  "dtg-fpp-white-paper": "First Person Project white paper",
+  "toip-main-glossary": "ToIP Main Glossary",
+  "toip-general-glossary": "ToIP General IT Glossary",
+  "essif-lab-framework": "eSSIF-Lab framework",
+  "keri-spec": "KERI specification",
+  "keri-acdc-spec": "ACDC specification",
+  "keri-cesr-spec": "CESR specification",
+  "keri-did-webs": "did:webs specification",
+  "keri-dossier-spec": "Verifiable Dossiers specification",
+  "keri-suite-glossary": "KERI Suite Glossary",
+  "keri-wot-terms": "WOT-terms glossary",
+  "w3c-did-1.0": "W3C DIDs v1.0",
+  "w3c-vcdm-2.0": "W3C VC Data Model v2.0",
+  "w3c-cid-1.0": "W3C Controlled Identifiers v1.0"
+ },
+ "provisional_reference": {
+  "TA-011": "dtg-vti-spec:principal",
+  "TA-012": "dtg-cred-spec:verifiable-delegation-credential"
+ }
+}

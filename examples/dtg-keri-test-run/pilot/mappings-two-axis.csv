@@ -46,7 +46,7 @@ TA-012,toip-main-glossary:delegation-credential,variant,Consistent (partial evid
 TA-012,essif-lab-framework:delegate,variant,Related,3,kind;coverage;attribution,3/4,a,Related,a,yes
 TA-012,essif-lab-framework:mandate,different,Narrower,1,coverage,4/4,e,Close match,b,NO
 TA-012,w3c-did-1.0:did-delegate,variant,Related,2,kind;conditions(mech),2/4,a,Related,a,yes
-TA-012,keri-suite-glossary:delegation,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-suite-glossary:delegation,variant,Insufficient evidence,0,,0/4,?,Related,a,no evidence
 TA-012,keri-suite-glossary:delegated-identifier,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
 TA-012,keri-suite-glossary:cooperative-delegation,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
 TA-012,keri-suite-glossary:nested-cooperative-delegated-identifiers,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes

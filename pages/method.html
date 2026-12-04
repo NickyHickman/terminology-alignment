@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminology alignment: the method at a glance</title>
+<style>
+:root{color-scheme:light dark;
+--bg:#FFFFFF;--surf:#FFFFFF;--fg:#151047;--fg2:#4E4B6E;--rule:#DCDCE6;--tint:#F7F7FA;--link:#0B7A69;
+--btn-bg:#151047;--btn-fg:#FFFFFF;--accent:#921414;
+--in-f:#E7EFF5;--in-b:#4F7FA0;--in-t:#2B4F68;
+--ex-f:#EEF0DD;--ex-b:#737A3A;--ex-t:#45481A;
+--ma-f:#F6EEDB;--ma-b:#9C7428;--ma-t:#634410;
+--de-f:#E3F4F1;--de-b:#0F8F7B;--de-t:#075347;
+--go-f:#EAE9F5;--go-b:#4B4590;--go-t:#2C2766;
+--ar-f:#F8E9DC;--ar-b:#B35A20;--ar-t:#743611;
+--cr-f:#F8E4E2;--cr-b:#921414;--cr-t:#7E1111;
+--disp:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{
+--bg:#0E0B2E;--surf:#17133F;--fg:#F1F1F6;--fg2:#B3B1CC;--rule:#2F2A66;--tint:#17133F;--link:#4FD1B8;
+--btn-bg:#109F89;--btn-fg:#151047;--accent:#F08A80;
+--in-f:#1E3550;--in-b:#7FA9C6;--in-t:#D6E6F1;
+--ex-f:#33361A;--ex-b:#B9BE86;--ex-t:#E8EAD2;
+--ma-f:#3D2F12;--ma-b:#D2AE63;--ma-t:#F4E6C6;
+--de-f:#0F3A35;--de-b:#4FD1B8;--de-t:#CDEFE8;
+--go-f:#25205C;--go-b:#A7A2E0;--go-t:#E4E2F7;
+--ar-f:#43230F;--ar-b:#E89A66;--ar-t:#F8DCC7;
+--cr-f:#4A1418;--cr-b:#F08A80;--cr-t:#F9D3CF}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.65 var(--body);overflow-x:clip}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:8px;z-index:9}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14px}
+nav.top .name{font:400 16px var(--disp);margin-right:auto}
+nav.top a[aria-current=page]{color:var(--fg);font-weight:600;text-decoration:none}
+.status{margin:16px 0 0;padding:10px 14px;border:1.5px solid var(--ar-b);background:var(--ar-f);color:var(--ar-t);border-radius:8px;font-size:14px}
+.status b{font-weight:600}
+header.hero{padding:26px 0 6px}
+.eyebrow{font:500 11px var(--body);text-transform:uppercase;letter-spacing:.14em;color:var(--fg2);margin:0 0 8px}
+h1{font:300 clamp(28px,4.2vw,40px)/1.12 var(--disp);letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h2{font:400 24px/1.25 var(--disp);letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h3{font:500 16px/1.35 var(--disp);margin:0 0 6px}
+h4{font:600 14px/1.4 var(--body);margin:0 0 4px}
+p{margin:0 0 12px}
+.lede{font-size:17px;max-width:70ch}
+.sub{color:var(--fg2);max-width:74ch}
+section{padding:30px 0;border-top:1px solid var(--rule)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;background:var(--surf)}
+.card>:last-child{margin-bottom:0}
+.pill{display:inline-block;font:500 12px/1.5 var(--body);border:1.5px solid;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.k-in{background:var(--in-f);border-color:var(--in-b);color:var(--in-t)}
+.k-ex{background:var(--ex-f);border-color:var(--ex-b);color:var(--ex-t)}
+.k-ma{background:var(--ma-f);border-color:var(--ma-b);color:var(--ma-t)}
+.k-de{background:var(--de-f);border-color:var(--de-b);color:var(--de-t)}
+.k-go{background:var(--go-f);border-color:var(--go-b);color:var(--go-t)}
+.k-ar{background:var(--ar-f);border-color:var(--ar-b);color:var(--ar-t)}
+.k-cr{background:var(--cr-f);border-color:var(--cr-b);color:var(--cr-t)}
+.k-no{background:var(--tint);border-color:var(--fg2);color:var(--fg)}
+button,.btn,select,input[type=search],input[type=file]{font:500 14px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--fg2);border-radius:5px;padding:8px 12px;min-height:40px}
+button,.btn{cursor:pointer;display:inline-block;text-decoration:none}
+.btn.primary,button.primary{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+button[aria-pressed=true]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600}
+caption{text-align:left;color:var(--fg2);font-size:13px;padding:0 0 6px}
+.scroll{overflow-x:auto}
+blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--de-b);background:var(--tint);font-size:14px}
+code,pre{font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{background:var(--tint);padding:1px 4px;border-radius:3px}
+pre{background:var(--tint);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;max-height:420px;overflow:auto}
+details>summary{cursor:pointer}
+.small{font-size:13px;color:var(--fg2)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 4px}
+footer{padding:18px 0 34px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--fg2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{nav.top,.noprint{display:none}}
+
+.q4{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;max-width:860px}
+.q4 .ax{font:500 13px var(--body);color:var(--fg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 8px}
+.q4 .ax.row{writing-mode:horizontal-tb;justify-content:flex-end;text-align:right;max-width:9em}
+.q4 .cell{border:1.5px solid;border-radius:8px;padding:14px 16px}
+.q4 .cell h3{margin:0 0 2px;color:inherit}
+.q4 .cell p{margin:0;font-size:14px}
+.q4 .letter{font:500 12px var(--body);letter-spacing:.08em;text-transform:uppercase}
+.q4 .flag{display:inline-block;margin-top:8px;font:600 12.5px var(--body);border:1.5px solid currentColor;border-radius:5px;padding:2px 8px}
+.q4 .wide{grid-column:2 / 4}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.q4{grid-template-columns:1fr}.q4 .ax{display:none}.q4 .wide{grid-column:auto}}
+.verb{font:300 26px var(--disp);display:block;margin:0 0 4px}
+.chars .card b.q{display:block;color:var(--fg2);font-weight:400;font-size:13.5px}
+.ex th[scope=row]{width:9.5em}
+.ex td.diff{background:var(--ar-f);color:var(--ar-t)}
+.ex .tag{display:block;font:600 11.5px var(--body);margin-top:3px}
+.dots{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
+.dots i{width:11px;height:11px;border-radius:2px;border:1.5px solid var(--cr-b);display:inline-block}
+.dots i.on{background:var(--cr-b)}
+.ladder{list-style:none;padding:0;margin:0;counter-reset:l;max-width:760px}
+.ladder li{counter-increment:l;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);margin:0}
+.ladder li::before{content:counter(l);font:500 13px var(--body);color:var(--fg2);border:1px solid var(--fg2);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.stages{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.stages li{margin:0;border:1px solid var(--rule);border-radius:8px;display:flex;flex-direction:column;background:var(--surf)}
+.stages .in{padding:12px 14px;flex:1}
+.stages .num{font:300 28px/1 var(--disp);color:var(--fg2);display:block;margin-bottom:4px}
+.stages p{font-size:13.5px;margin:0 0 8px}
+.who{display:flex;flex-wrap:wrap;gap:4px}
+.who .pill{font-size:11.5px;white-space:normal}
+.gate{border-top:1.5px dashed var(--ma-b);background:var(--ma-f);color:var(--ma-t);font:600 12px var(--body);padding:5px 14px;border-radius:0 0 7px 7px}
+.life{display:flex;flex-wrap:wrap;gap:6px;align-items:center;list-style:none;padding:0;margin:0 0 14px}
+.life li{margin:0;display:flex;align-items:center;gap:6px}
+.life li+li::before{content:"then";font-size:12px;color:var(--fg2)}
+.life code{font-size:13.5px;padding:3px 8px;border:1px solid var(--fg2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:13px;align-items:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+<nav class="top" aria-label="Pages"><span class="name">Terminology alignment</span><a href="method.html" aria-current="page">The method at a glance</a><a href="alignment-map.html">Alignment map</a><a href="use.html">How to use it</a><a href="https://github.com/NickyHickman/terminology-alignment">Repository</a></nav>
+<main id="main">
+<p class="status"><b>Status: draft, not yet reviewed by @NickyHickman.</b> 4 December 2026. Informative only: nothing here is agreed by any working group. The examples are AI-drafted readings of the quoted sources.</p>
+
+<header class="hero">
+<p class="eyebrow">The method at a glance · five minutes</p>
+<h1>Terminology alignment: a method for finding where groups' terms agree and where they differ</h1>
+<p class="lede">The method compares the terms used by two or more groups, specifications or stacks. It has two purposes: to show the groups <b>what they need to talk about</b>, and to show <b>where a misunderstanding could cause a problem</b>.</p>
+<p class="sub">It was developed in the Trust over IP (ToIP) Decentralized Trust Graph Working Group (DTGWG), and the examples are from that work. It is general: any group can use it. It is designed to work with the tooling and approach of the ToIP <a href="https://lf-toip.atlassian.net/wiki/spaces/HOME/pages/22978063/Concepts+Terminology+Working+Group">Concepts and Terminology Working Group</a> (CTWG).</p>
+</header>
+
+<section aria-labelledby="h-why">
+<h2 id="h-why">Why compare terms: interoperability, interworking and alignment</h2>
+<p class="sub">Groups depend on each other's terms in three ways. Each one fails if a term is read differently on the two sides.</p>
+<div class="grid g3">
+  <div class="card"><h3>Interoperability</h3><p class="small"><b>Between systems.</b> Two implementations exchange data and act on it. If a field or a requirement uses a term with two meanings, the systems behave differently, or a conformance test passes something it should fail.</p></div>
+  <div class="card"><h3>Interworking</h3><p class="small"><b>Between groups.</b> People in one group read, review and build on another group's documents. If they read a term with their own meaning, decisions and reviews rest on a misreading.</p></div>
+  <div class="card"><h3>Alignment</h3><p class="small"><b>Within a stack.</b> Specifications that refer to each other normatively need each shared term to have one meaning and one owner. Otherwise a requirement in one specification means something else in the next.</p></div>
+</div>
+<p style="margin-top:14px">The method does not ask groups to use the same words. It records what each group means, shows how the meanings relate, and marks the differences that affect interoperability, interworking or alignment. Those differences are the list of things to discuss.</p>
+</section>
+
+<section aria-labelledby="h-ctwg">
+<h2 id="h-ctwg">How the method supports the CTWG's tooling and approach</h2>
+<p class="sub">The <a href="https://lf-toip.atlassian.net/wiki/spaces/HOME/pages/22978063/Concepts+Terminology+Working+Group">CTWG</a> helps ToIP groups develop the terms and concepts they need, and provides glossaries and glossary tooling to deal with misunderstandings between them. Its deliverables include the <a href="https://trustoverip.github.io/ctwg-main-glossary/">ToIP Main Glossary</a> and the Spec-Up-T glossary tooling, described in the <a href="https://trustoverip.github.io/ctwg-terminology-governance-guide">ToIP Concepts and Terminology Guide</a>. This method builds on both, and adds a way to compare what the glossaries say.</p>
+<div class="scroll"><table>
+<caption>What the CTWG provides, and how the method uses it.</caption>
+<thead><tr><th scope="col">CTWG tooling or approach</th><th scope="col">How the method supports it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Each group may keep its own glossary, alongside the Main Glossary</th><td>The method treats each glossary as a <b>scope</b> with its own owner. It compares scopes. It does not merge them.</td></tr>
+<tr><th scope="row">Spec-Up-T: terms defined once, and referenced or imported elsewhere</th><td>The method reads Spec-Up-T term files directly, and records whether a term is defined, imported or linked. Its proposals for a group's own terms are "one home for each term", which is what Spec-Up-T references need.</td></tr>
+<tr><th scope="row">The ToIP Main Glossary</th><td>It is a source in every ToIP alignment. Groups check it before defining a new term. A term that belongs in it is proposed to the CTWG.</td></tr>
+<tr><th scope="row">Mapping ToIP terms onto terms used in other domains and contexts</th><td>The alignment map is that mapping, for one slice of vocabulary at a time, with every source quoted and linked. It can be exported in W3C SKOS for other tools.</td></tr>
+<tr><th scope="row">Decisions about shared terminology</th><td>The method leaves them with the owning group and the CTWG. Where the shared term library should live, and who curates it, is an open question for the CTWG.</td></tr>
+</tbody></table></div>
+<p class="small" style="margin-top:8px">This describes how the method fits the CTWG's published tooling and scope. The method has not been reviewed or adopted by the CTWG.</p>
+</section>
+
+<section aria-labelledby="h-q">
+<h2 id="h-q">Four possible results for each term</h2>
+<p class="sub">Each term from one group is compared with the other group's terms on two things: the <b>word</b> and the <b>meaning</b>. That gives four results. Each result says whether the groups need to discuss the term.</p>
+<div class="q4" role="group" aria-label="The four answers: word against meaning">
+  <div class="ax" aria-hidden="true"></div>
+  <div class="ax" aria-hidden="true">Same meaning</div>
+  <div class="ax" aria-hidden="true">Different meaning</div>
+
+  <div class="ax row" aria-hidden="true">Same word</div>
+  <div class="cell k-in"><span class="letter">c · same word, same meaning</span><h3>Agreed</h3><p>Both groups use the word with the same meaning. No action is needed.</p></div>
+  <div class="cell k-cr"><span class="letter">a · same word, different meaning</span><h3>False friend</h3><p>Both groups use the word, with different meanings. Each side is likely to assume the other means the same.</p><span class="flag">Highest risk for interoperability, conformance testing and assurance. Discuss these first.</span></div>
+
+  <div class="ax row" aria-hidden="true">Different word</div>
+  <div class="cell k-ex"><span class="letter">b · different word, same meaning</span><h3>Synonym</h3><p>The groups use different words for the same meaning. Record the mapping between the two words.</p></div>
+  <div class="cell k-no"><span class="letter">different word, different meaning</span><h3>Unrelated</h3><p>Different words for different things. No action is needed, and the map usually leaves these out.</p></div>
+
+  <div class="ax row" aria-hidden="true">No counterpart</div>
+  <div class="cell k-go wide"><span class="letter">d · only one group has it</span><h3>Unique</h3><p>A term or concept that only one group has. That group owns and defines it, and the other group needs to learn it.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-a">
+<h2 id="h-a">What to do with a difference depends on the scope</h2>
+<p class="sub">Each terminology belongs to a <b>scope</b>: a community that maintains its own terms. Different scopes may define the same word differently. The comparison is done the same way in every case. The action depends on whether the terms are in your own scope or in another community's.</p>
+<div class="vs">
+  <div class="card"><p class="eyebrow">Within your own scope</p><span class="verb">Resolve</span><p>Specifications that refer to each other normatively need one meaning for each term. A false friend here is a conflict, because it breaks conformance between the specifications.</p><p class="small">The work produces change proposals: add, amend or retire a term.</p></div>
+  <div class="card"><p class="eyebrow">Across scopes</p><span class="verb">Record</span><p>Another community defines its own terms. A false friend here is recorded accurately, so that implementers can map between the two.</p><p class="small">The work produces mappings. Questions go to the other community through its own process.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-m">
+<h2 id="h-m">How meanings are compared: four characteristics</h2>
+<p class="sub">Two readers can disagree about whether two definitions mean the same. To make the comparison repeatable, the method records four characteristics of each definition and compares those. This follows ISO 704, which compares concepts by their characteristics.</p>
+<div class="grid g4 chars">
+  <div class="card"><h3>Kind</h3><b class="q">What sort of thing is it, or what is passed?</b></div>
+  <div class="card"><h3>Coverage</h3><b class="q">Who or what does it apply to?</b></div>
+  <div class="card"><h3>Conditions</h3><b class="q">Under what conditions? By what mechanism?</b></div>
+  <div class="card"><h3>Attribution</h3><b class="q">Whose act does it count as? Who answers for it?</b></div>
+</div>
+<p class="small" style="margin-top:10px">Each answer comes from the source's own quoted words. Where the quote does not say, the answer is "not stated", and the map shows how much evidence each comparison rests on.</p>
+
+<h3 style="margin-top:26px">Worked example: three meanings of "delegation"</h3>
+<p class="sub">Three sources that a Decentralized Trust Graph implementer meets. All three use the word. Taking the Credentials specification's definition as the provisional reference:</p>
+<div class="scroll">
+<table class="ex">
+<caption>Characteristics of three "delegation" terms, read from each source's quote. AI-drafted, not yet reviewed.</caption>
+<thead><tr><td></td><th scope="col">Credentials specification<br><span class="small">verifiable delegation credential</span></th><th scope="col">VTI specification<br><span class="small">delegate</span></th><th scope="col">KERI specification<br><span class="small">delegated identifier</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">The source says</th><td><blockquote>A DTG edge credential that attests that one entity (the delegator) has appointed another entity (the delegate) to act in the delegator&#x27;s name, for a bounded set of acts, for a limited period, revocably. Within that scope, what the delegate does is attributed to the delegator.</blockquote></td><td><blockquote>A subject acting for another — a client, a device or a software agent. Delegation is expressed as an access control entry and by no other means, and a delegate never holds authority its delegator lacks.</blockquote></td><td><blockquote>In a cooperative delegation, a delegating identifier approves the establishment operation (inception or rotation) of a delegated identifier.</blockquote></td></tr>
+<tr><th scope="row">Kind</th><td>The power to act in someone's name</td><td class="diff">Permissions<span class="tag">Differs</span></td><td class="diff">Control of an identifier<span class="tag">Differs</span></td></tr>
+<tr><th scope="row">Coverage</th><td>Persons, organisations, communities, personas, agents and devices</td><td class="diff">Agents and devices<span class="tag">Differs</span></td><td class="diff">Identifiers<span class="tag">Differs</span></td></tr>
+<tr><th scope="row">Conditions</th><td>By credential; bounded; time-limited; revocable</td><td class="diff">By access control entry; within a ceiling<span class="tag">Differs (mechanism)</span></td><td class="diff">By key event log<span class="tag">Differs (mechanism)</span></td></tr>
+<tr><th scope="row">Attribution</th><td>The delegator</td><td>Not stated</td><td>Not stated</td></tr>
+<tr><th scope="row">Relation, derived</th><td>Reference</td><td>Related</td><td>Related</td></tr>
+<tr><th scope="row">Deviation</th><td>None</td><td><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>3 of 4 differ</td><td><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>3 of 4 differ</td></tr>
+<tr><th scope="row">The answer</th><td><span class="pill k-no">Reference</span></td><td><span class="pill k-cr">False friend · high</span></td><td><span class="pill k-cr">False friend · high</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">By contrast, the ToIP Main Glossary's "delegation" differs from the reference on coverage only (persons and organisations): narrower, 1 of 4, a <b>medium</b> false friend. Both are false friends, with different severity. Source: the two-axis pilot in the test run.</p>
+<details class="small"><summary>Show the codes behind this example</summary><p>Concept TA-012. Terms: <code>dtg-cred-spec:verifiable-delegation-credential</code> (act-in-name; agent, community, device, org, person, persona; bounded, mech:credential, revocable, time-limited; delegator), <code>dtg-vti-spec:delegate</code> (permissions; agent, device; ceiling, mech:access-control-entry; ?), <code>keri-spec:delegated-identifier</code> (identifier-control; aid; mech:kel; ?).</p></details>
+
+<div class="grid g2" style="margin-top:26px">
+<div>
+<h3>How the relation is derived</h3>
+<p class="small">The relation is worked out from the characteristics by rule. Apply the tests in this order; the first that is true gives the relation. The names follow W3C SKOS.</p>
+<ol class="ladder">
+<li><span>Does the <b>kind</b> differ?</span><span class="pill k-no">Related</span></li>
+<li><span>Does the <b>coverage</b> differ?</span><span class="pill k-no">Broader or narrower</span></li>
+<li><span>Do only <b>conditions</b> or <b>attribution</b> differ?</span><span class="pill k-no">Close match</span></li>
+<li><span>Nothing differs, and at least three are stated?</span><span class="pill k-no">Exact match</span></li>
+<li><span>Nothing differs, but fewer are stated?</span><span class="pill k-no">Consistent, partial evidence</span></li>
+</ol>
+<p class="small" style="margin-top:8px">A person can override a derived relation, with a reason. Overrides are shown on the map.</p>
+</div>
+<div>
+<h3>Deviation and severity</h3>
+<div class="card" style="margin-bottom:10px"><h4>Deviation</h4><p class="small" style="margin:0">How many of the four characteristics differ, and which. Direction (broader or narrower) is recorded separately from the count, because a narrower term can differ on one characteristic or on several.</p></div>
+<div class="card"><h4>How serious a false friend is</h4>
+<p style="margin:6px 0 4px"><span class="pill k-cr">High</span> the kind differs, or three or more characteristics differ</p>
+<p style="margin:0 0 4px"><span class="pill k-ar">Medium</span> the coverage differs</p>
+<p style="margin:0"><span class="pill k-ma">Low</span> only conditions or attribution differ</p></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="h-p">
+<h2 id="h-p">Two phases: baseline, then maintain</h2>
+<h3>Phase 1 · Baseline</h3>
+<p class="sub">Nine stages, done once, or once for each slice of the vocabulary. An AI assistant and scripts can do much of the reading and comparing. <b>Every stage ends with a check by a named person</b>, and AI-drafted rows stay marked "not yet reviewed" until then.</p>
+<p class="legend"><span>Who does what:</span><span class="pill k-ma">People</span><span class="pill k-de">AI assistant</span><span class="pill k-in">Script</span></p>
+<ol class="stages" start="0">
+<li><div class="in"><span class="num" aria-hidden="true">0</span><h4><span class="vh">Stage 0: </span>Purpose and slice</h4><p>What the alignment is for, which scopes, which part of the vocabulary, who will use the map.</p><div class="who"><span class="pill k-ma">People: decide</span><span class="pill k-de">AI assistant: can draft</span></div></div><div class="gate">Then: a named person checks</div></li>
+<li><div class="in"><span class="num" aria-hidden="true">1</span><h4><span class="vh">Stage 1: </span>Sources</h4><p>Every relevant source, each pinned to an exact version.</p><div class="who"><span class="pill k-de">AI assistant: finds and lists</span><span class="pill k-in">Script: pins versions</span><span class="pill k-ma">People: check</span></div></div><div class="gate">Then: a named person checks</div></li>
+<li><div class="in"><span class="num" aria-hidden="true">2</span><h4><span class="vh">Stage 2: </span>Rules</h4><p>Impacts, priority rules and quoting rules, agreed before anything is scored.</p><div class="who"><span class="pill k-ma">People: agree</span><span class="pill k-de">AI assistant: can draft</span></div></div><div class="gate">Then: a named person checks</div></li>
+<li><div class="in"><span class="num" aria-hidden="true">3</span><h4><span class="vh">Stage 3: </span>Extract</h4><p>Each source&#x27;s terms, quoted, with location and version.</p><div class="who"><span class="pill k-in">Script: extracts where sources are machine-readable</span><span class="pill k-de">AI assistant: extracts the rest</span><span class="pill k-ma">People: check</span></div></div><div class="gate">Then: a named person checks</div></li>
+<li><div class="in"><span class="num" aria-hidden="true">4</span><h4><span class="vh">Stage 4: </span>Crosswalk</h4><p>Group terms by concept; record the word axis and each term&#x27;s characteristics.</p><div class="who"><span class="pill k-de">AI assistant: drafts</span><span class="pill k-in">Script: fills in the word axis</span><span class="pill k-ma">People: check</span></div></div><div class="gate">Then: a named person checks</div></li>
+<li><div class="in"><span class="num" aria-hidden="true">5</span><h4><span class="vh">Stage 5: </span>Anchor</h4><p>For the key concepts, agree the characteristics, their values and your own reference meaning; derive the relations.</p><div class="who"><span class="pill k-ma">People: agree the anchors</span><span class="pill k-in">Script: derives the relations</span><span class="pill k-de">AI assistant: derives if there is no script</span></div></div><div class="gate">Then: a named person checks</div></li>
+<li><div class="in"><span class="num" aria-hidden="true">6</span><h4><span class="vh">Stage 6: </span>Prioritise</h4><p>Score concepts against the impacts; false friends at interfaces and in requirements first.</p><div class="who"><span class="pill k-de">AI assistant: drafts the scores</span><span class="pill k-in">Script: applies the rules</span><span class="pill k-ma">People: check, and may raise a concept</span></div></div><div class="gate">Then: a named person checks</div></li>
+<li><div class="in"><span class="num" aria-hidden="true">7</span><h4><span class="vh">Stage 7: </span>Propose homes</h4><p>One owning group per term, within your own scope.</p><div class="who"><span class="pill k-de">AI assistant: drafts</span><span class="pill k-ma">People: each owner accepts or rejects</span></div></div><div class="gate">Then: a named person checks</div></li>
+<li><div class="in"><span class="num" aria-hidden="true">8</span><h4><span class="vh">Stage 8: </span>Publish</h4><p>Build the map, the register and a SKOS export, and share them through the group&#x27;s own process.</p><div class="who"><span class="pill k-in">Script: builds</span><span class="pill k-ma">People: share through the group&#x27;s process</span></div></div><div class="gate">Then: a named person checks</div></li>
+</ol>
+<p class="small" style="margin-top:10px">Who does what is a suggestion. A group with no AI tools can do every stage by hand: see <a href="use.html">How to use it</a>.</p>
+
+<h3 style="margin-top:28px">Phase 2 · Maintain</h3>
+<p class="sub">For terms in your own scope, every change is one issue, made with one of four forms. The owning group decides.</p>
+<div class="grid g4" style="margin-bottom:14px">
+  <div class="card"><h4>Add a term</h4><p class="small">Define a new term, after searching for clashes.</p></div>
+  <div class="card"><h4>Amend a term</h4><p class="small">Change a definition, a usage note or an example.</p></div>
+  <div class="card"><h4>Retire a term</h4><p class="small">Stop using a term, and say what to use instead.</p></div>
+  <div class="card"><h4>Add a source</h4><p class="small">A new specification, or a new community to work with.</p></div>
+</div>
+<h4>A term's status</h4>
+<ol class="life" aria-label="Term statuses, in order">
+<li><code>proposed</code></li><li><code>draft</code></li><li><code>agreed</code></li><li><code>deprecated</code></li><li><code>retired</code></li>
+</ol>
+<p class="small">A retired term keeps its page as a pointer, so that links still work and the word is not reused with a new meaning by accident.</p>
+<h4>The steps for each change</h4>
+<ol class="stages">
+<li><div class="in"><span class="num" aria-hidden="true">1</span><h4>Propose</h4><p>Someone opens an issue with a form.</p></div></li>
+<li><div class="in"><span class="num" aria-hidden="true">2</span><h4>Check</h4><p>Within 7 days the term steward checks it is complete and looks for duplicates.</p></div></li>
+<li><div class="in"><span class="num" aria-hidden="true">3</span><h4>Decide</h4><p>The owning group decides. Substantive changes and retirements have a 14-day objection period.</p></div></li>
+<li><div class="in"><span class="num" aria-hidden="true">4</span><h4>Record</h4><p>A pull request changes the term and the data files, and rebuilds the map.</p></div></li>
+<li><div class="in"><span class="num" aria-hidden="true">5</span><h4>Notify</h4><p>A tracking issue is opened in each document that uses the term.</p></div></li>
+</ol>
+<p class="small" style="margin-top:10px">Sources are re-checked at each milestone, or every two months, and the map is rebuilt.</p>
+</section>
+
+<section aria-labelledby="h-l">
+<h2 id="h-l">The term library: check existing terms before defining new ones</h2>
+<div class="grid g2">
+<div><p>Before a group defines a new term, it should be able to see whether another scope has already defined it. The <b>term library</b> is a shared index for that: for each term in each source, a short quote, a link to the exact place in the version read, and the date read.</p>
+<p>It does not copy whole glossaries. The source stays the authority. It is generated by scripts, and it grows each time a group runs an alignment.</p></div>
+<div class="card k-ma" style="border-width:1.5px"><h3 style="color:inherit">Open question</h3><p>Where should the library live, and who curates it? This is a question for the <a href="https://lf-toip.atlassian.net/wiki/spaces/HOME/pages/22978063/Concepts+Terminology+Working+Group" style="color:inherit">CTWG</a>. Until it is decided, each group keeps the library files with its own alignment work.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-n">
+<h2 id="h-n">Outputs and next steps</h2>
+<div class="grid g3">
+<div class="card"><h3>See a result</h3><p class="small">The alignment map for a test run on part of the DTG terms and the KERI suite.</p><p><a class="btn primary" href="alignment-map.html">Open the alignment map</a></p></div>
+<div class="card"><h3>Try it</h3><p class="small">By hand, with any AI assistant, or with Claude.</p><p><a class="btn" href="use.html">How to use it</a></p></div>
+<div class="card"><h3>Read the detail</h3><p class="small">The full method and the data model, in the repository.</p><p><a class="btn" href="https://github.com/NickyHickman/terminology-alignment/blob/main/method.md">Read the method</a></p></div>
+</div>
+<h3 style="margin-top:22px">References</h3>
+<ul class="small">
+<li><a href="https://lf-toip.atlassian.net/wiki/spaces/HOME/pages/22978063/Concepts+Terminology+Working+Group">ToIP Concepts and Terminology Working Group (CTWG)</a>: mission, scope and deliverables.</li>
+<li><a href="https://trustoverip.github.io/ctwg-terminology-governance-guide">ToIP Concepts and Terminology Guide</a>: how Spec-Up-T glossary tooling works, for specification and terminology authors.</li>
+<li><a href="https://trustoverip.github.io/ctwg-main-glossary/">ToIP Main Glossary</a>.</li>
+<li><a href="https://www.iso.org/standard/79077.html">ISO 704:2022, Terminology work: principles and methods</a>: comparing concepts by their characteristics.</li>
+<li><a href="https://www.iso.org/standard/62330.html">ISO 1087:2019, Terminology work and terminology science: vocabulary</a>: the difference between a designation (the word) and a concept (the meaning).</li>
+<li><a href="https://www.w3.org/TR/skos-reference/#mapping">W3C SKOS Reference, mapping properties</a>: exact, close, broader, narrower and related matches.</li>
+<li><a href="https://essif-lab.github.io/framework/docs/terms/pattern-terminology">eSSIF-Lab Terminology pattern</a>: scopes, and one definition for each scope and term.</li>
+<li><a href="https://github.com/NickyHickman/terminology-alignment">The terminology-alignment repository</a>: method v0.2, data model, issue forms and the test run.</li>
+</ul>
+</section>
+
+</main>
+<footer><p><b>AI transparency.</b> This page was drafted by an AI system, Claude Fable 5.2 (Anthropic), acting as author of the draft, from the method documents and the test-run data. @NickyHickman is the editor and the author of record. Stated in line with Regulation (EU) 2024/1689 (the EU AI Act), Article 50.</p><p>Informative only. Nothing here is agreed by any working group. Documents and data: CC BY 4.0, as in the repository. Quotes from sources stay under their own licences.</p></footer>
+</div>
+</body>
+</html>
