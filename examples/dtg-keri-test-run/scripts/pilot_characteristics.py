@@ -175,7 +175,9 @@ for m in M:
     out.append(dict(concept_id=cid, term_id=tid, word=word, relation=rel, deviation=dev, differs_on=';'.join(differs),
                     evidence=f'{known}/4', cell=ours, agent_label=m['alignment'] or m['relation'], agent_cell=theirs,
                     agree='yes' if ours == theirs else ('no evidence' if ours == '?' else 'NO')))
-w = lambda name, rows: csv.DictWriter(f := open(os.path.join(BASE, 'pilot', name), 'w', newline=''), fieldnames=list(rows[0])).writeheader() or csv.DictWriter(f, fieldnames=list(rows[0])).writerows(rows) or f.close()
+def w(name, rows):
+    with open(os.path.join(BASE, 'pilot', name), 'w', newline='', encoding='utf-8') as f:
+        dw = csv.DictWriter(f, fieldnames=list(rows[0])); dw.writeheader(); dw.writerows(rows)
 w('characteristics.csv', chars); w('mappings-two-axis.csv', out)
 
 # summary

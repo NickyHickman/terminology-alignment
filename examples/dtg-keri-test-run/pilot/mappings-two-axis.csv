@@ -1,1 +1,94 @@
 concept_id,term_id,word,relation,deviation,differs_on,evidence,cell,agent_label,agent_cell,agree
+TA-011,dtg-vti-spec:principal,same,Exact match,0,,3/4,c,Aligned,c,yes
+TA-011,dtg-fpp-white-paper:principal,same,Narrower,1,coverage,3/4,a,"Same word, different meaning",a,yes
+TA-011,dtg-vsc-registry:principal,same,Related,1,kind,1/4,a,"Same word, different meaning",a,yes
+TA-011,dtg-trust-tasks-registry:role-principal-the-did-the-connection-is-authenticated-as,variant,Related,1,kind,1/4,a,"Same word, different meaning",a,yes
+TA-011,dtg-trust-tasks-registry:role-caller-any-authenticated-principal,variant,Related,1,kind,1/4,a,"Same word, different meaning",a,yes
+TA-011,dtg-trust-tasks-registry:role-principal-each-grants-delegate,variant,Related,1,kind,1/4,a,"Same word, different meaning",a,yes
+TA-011,dtg-trust-tasks-registry:role-requester-a-principal-or-a-member-did-or-a-principal-holding-a-session-attach-of-it,variant,Related,1,kind,1/4,a,"Same word, different meaning",a,yes
+TA-011,dtg-trust-tasks-registry:role-the-principals-vta,variant,Consistent (partial evidence),0,,1/4,c,Aligned,c,yes
+TA-011,dtg-trust-tasks-registry:role-vta-principal,variant,Consistent (partial evidence),0,,1/4,c,Aligned,c,yes
+TA-011,dtg-trust-tasks-registry:role-principal,variant,Insufficient evidence,0,,0/4,?,Aligned,c,no evidence
+TA-011,dtg-trust-tasks-spec:principal,same,Consistent (partial evidence),0,,2/4,c,Aligned,c,yes
+TA-011,dtg-cred-spec:principal,same,Consistent (partial evidence),0,,1/4,c,Aligned,c,yes
+TA-011,dtg-zkp-spec:principal,same,Consistent (partial evidence),0,,2/4,c,Aligned,c,yes
+TA-011,dtg-zkp-tf:principal,same,Consistent (partial evidence),0,,1/4,c,Aligned,c,yes
+TA-011,toip-main-glossary:principal,same,Narrower,1,coverage,2/4,a,Narrower,a,yes
+TA-011,essif-lab-framework:principal,same,Narrower,1,coverage,3/4,a,Narrower,a,yes
+TA-011,keri-suite-glossary:controller,different,Related,1,kind,2/4,e,Related,e,yes
+TA-011,keri-suite-glossary:,none,No counterpart,,,0/4,d,No counterpart,d,yes
+TA-012,dtg-cred-spec:verifiable-delegation-credential,variant,Exact match,0,,4/4,c,Aligned,c,yes
+TA-012,dtg-cred-spec:delegator,variant,Exact match,0,,3/4,c,Aligned,c,yes
+TA-012,dtg-cred-spec:delegation,variant,Consistent (partial evidence),0,,2/4,c,Aligned,c,yes
+TA-012,dtg-cred-spec:on-behalf-of,different,Consistent (partial evidence),0,,1/4,b,Aligned,b,yes
+TA-012,dtg-cred-spec:acting-for,different,Consistent (partial evidence),0,,1/4,b,Aligned,b,yes
+TA-012,dtg-vti-spec:delegate,variant,Related,3,kind;coverage;conditions(mech),3/4,a,"Same word, different meaning",a,yes
+TA-012,dtg-vti-spec:delegator,variant,Related,1,kind,2/4,a,"Same word, different meaning",a,yes
+TA-012,dtg-vti-spec:delegation,variant,Insufficient evidence,0,,0/4,?,"Same word, different meaning",a,no evidence
+TA-012,dtg-vti-spec:acting-for,different,Related,2,kind;coverage,2/4,e,"Same word, different meaning",e,yes
+TA-012,dtg-trust-tasks-spec:delegation,variant,Insufficient evidence,0,,0/4,?,Aligned,c,no evidence
+TA-012,dtg-trust-tasks-registry:role-subject-or-delegate,variant,Related,1,kind,1/4,a,"Same word, different meaning",a,yes
+TA-012,dtg-trust-tasks-registry:role-identity-or-a-key-delegated-to-act-for-it,variant,Related,2,kind;coverage,2/4,a,"Same word, different meaning",a,yes
+TA-012,dtg-zkp-spec:delegator,variant,Consistent (partial evidence),0,,2/4,c,Aligned,c,yes
+TA-012,dtg-zkp-tf:delegation,variant,Insufficient evidence,0,,1/4,?,Aligned,c,no evidence
+TA-012,dtg-zkp-tf:delegate,variant,Insufficient evidence,0,,0/4,?,Aligned,c,no evidence
+TA-012,dtg-htx-taxonomy:delegation,variant,Related,1,kind,2/4,a,"Same word, different meaning",a,yes
+TA-012,dtg-architecture-baseline:delegated-control,variant,Consistent (partial evidence),0,,2/4,c,"Similar, different words",c,yes
+TA-012,dtg-architecture-baseline:delegate,variant,Insufficient evidence,0,,0/4,?,Aligned,c,no evidence
+TA-012,dtg-architecture-baseline:delegation,variant,Insufficient evidence,0,,0/4,?,Aligned,c,no evidence
+TA-012,dtg-fpp-white-paper:delegator,variant,Consistent (partial evidence),0,,2/4,c,"Similar, different words",c,yes
+TA-012,dtg-fpp-white-paper:verifiable-delegation-credential,variant,Consistent (partial evidence),0,,2/4,c,Aligned,c,yes
+TA-012,dtg-fpp-white-paper:delegation,variant,Related,3,kind;coverage;conditions(mech),3/4,a,"Same word, different meaning",a,yes
+TA-012,toip-main-glossary:delegation,variant,Narrower,1,coverage,2/4,a,Close match,c,NO
+TA-012,toip-main-glossary:delegator,variant,Narrower,1,coverage,2/4,a,Close match,c,NO
+TA-012,toip-main-glossary:delegatee,variant,Narrower,1,coverage,2/4,a,Close match,c,NO
+TA-012,toip-main-glossary:delegation-credential,variant,Consistent (partial evidence),0,,2/4,c,Close match,c,yes
+TA-012,essif-lab-framework:delegate,variant,Related,3,kind;coverage;attribution,3/4,a,Related,a,yes
+TA-012,essif-lab-framework:mandate,different,Narrower,1,coverage,4/4,e,Close match,b,NO
+TA-012,w3c-did-1.0:did-delegate,variant,Related,2,kind;conditions(mech),2/4,a,Related,a,yes
+TA-012,keri-suite-glossary:delegation,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-suite-glossary:delegated-identifier,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-suite-glossary:cooperative-delegation,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-suite-glossary:nested-cooperative-delegated-identifiers,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-suite-glossary:delegator,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-suite-glossary:delegatee,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-wot-terms:delegation,variant,Related,2,kind;coverage,2/4,a,Related,a,yes
+TA-012,keri-wot-terms:delegated-identifier,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-wot-terms:cooperative-delegation,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-wot-terms:nested-cooperative-delegated-identifiers,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-spec:delegation,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-spec:delegator,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-spec:delegate-delegatee,variant,Related,3,kind;coverage;conditions(mech),4/4,a,Related,a,yes
+TA-012,keri-spec:delegated-identifier,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-did-webs:delegated,variant,Related,3,kind;coverage;conditions(mech),3/4,a,Related,a,yes
+TA-012,keri-acdc-spec:delegation,variant,Insufficient evidence,0,,1/4,?,Related,a,no evidence
+TA-012,keri-acdc-spec:delegate,variant,Related,1,kind,2/4,a,Related,a,yes
+TA-012,keri-dossier-spec:delegation,variant,Insufficient evidence,0,,0/4,?,Related,a,no evidence
+TA-018,dtg-cred-spec:controller,same,Consistent (partial evidence),0,,1/4,c,Aligned,c,yes
+TA-018,dtg-trust-tasks-spec:verifiable-identifier,different,Consistent (partial evidence),0,,2/4,b,Aligned,b,yes
+TA-018,dtg-trust-tasks-spec:controller,same,Consistent (partial evidence),0,,2/4,c,Aligned,c,yes
+TA-018,dtg-vti-spec:controller,same,Consistent (partial evidence),0,,2/4,c,Aligned,c,yes
+TA-018,dtg-zkp-spec:controller,same,Consistent (partial evidence),0,,1/4,c,Aligned,c,yes
+TA-018,dtg-zkp-tf:controller,same,Consistent (partial evidence),0,,1/4,c,Aligned,c,yes
+TA-018,dtg-fpp-white-paper:controller,same,Consistent (partial evidence),0,,2/4,c,Aligned,c,yes
+TA-018,dtg-architecture-baseline:controller,same,Related,1,kind,1/4,a,"Same word, different meaning",a,yes
+TA-018,dtg-trust-tasks-registry:role-account-controller-or-administrator,variant,Related,1,kind,1/4,a,Aligned,c,NO
+TA-018,w3c-cid-1.0:controller,same,Exact match,0,,3/4,c,Close match,c,yes
+TA-018,w3c-did-1.0:did-controller,variant,Exact match,0,,3/4,c,Close match,c,yes
+TA-018,toip-main-glossary:controller,same,Exact match,0,,3/4,c,Close match,c,yes
+TA-018,toip-main-glossary:did-controller,variant,Exact match,0,,3/4,c,Close match,c,yes
+TA-018,toip-main-glossary:toip-controller,variant,Consistent (partial evidence),0,,1/4,c,Close match,c,yes
+TA-018,toip-main-glossary:identity-controller,variant,Related,2,kind;coverage,2/4,a,Related,a,yes
+TA-018,toip-main-glossary:device-controller,variant,Related,1,kind,1/4,a,Related,a,yes
+TA-018,toip-main-glossary:control-authority,variant,Related,1,kind,1/4,a,Related,a,yes
+TA-018,essif-lab-framework:controller,same,Related,1,kind,1/4,a,Related,a,yes
+TA-018,essif-lab-framework:controllership,variant,Related,1,kind,1/4,a,Related,a,yes
+TA-018,essif-lab-framework:control,same,Related,1,kind,1/4,a,Related,a,yes
+TA-018,keri-suite-glossary:controller,same,Broader,2,coverage;conditions(mech),3/4,a,Close match,c,NO
+TA-018,keri-wot-terms:controller,same,Broader,2,coverage;conditions(mech),3/4,a,Close match,c,NO
+TA-018,keri-spec:controller,same,Broader,2,coverage;conditions(mech),3/4,a,Close match,c,NO
+TA-018,keri-acdc-spec:controller,same,Broader,2,coverage;conditions(mech),3/4,a,Close match,c,NO
+TA-018,keri-did-webs:controller,same,Broader,2,coverage;conditions(mech),3/4,a,Close match,c,NO
+TA-018,keri-acdc-spec:on-behalf-of,different,Consistent (partial evidence),0,,2/4,b,Related,e,NO
+TA-018,keri-suite-glossary:rotation-authority,different,Related,1,kind,1/4,e,Related,e,yes
+TA-018,keri-wot-terms:rotation-authority,different,Related,1,kind,1/4,e,Related,e,yes
