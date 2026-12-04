@@ -1,0 +1,76 @@
+name: Add a source
+description: Ask for a specification, glossary or paper to be added to the term library and the alignment map.
+title: "[Add source] "
+labels: ["terminology", "term-source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to add a new source: a specification in the DTG suite, or another community's specification or glossary that DTG needs to interoperate with.
+        Please read [the method](https://github.com/NickyHickman/terminology-alignment/blob/main/method.md) first, especially "Adding a source".
+  - type: input
+    id: title
+    attributes:
+      label: Source
+      description: Its title.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: The repository or published version.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version, commit or date to read.
+    validations:
+      required: false
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      description: Within the DTG scope, its terms go through the change process. In another scope, we record how its terms relate to ours.
+      options:
+        - Within the DTG scope
+        - Another scope (for example ToIP, KERI, W3C, the Decentralized Identity Foundation, eSSIF-Lab)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: community
+    attributes:
+      label: Owning community
+      description: The group that writes and maintains it.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why add it
+      description: What does it help with? For example interoperability with another stack, or a new DTG specification being written.
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: How its terms are defined
+      description: This decides how its terms can be extracted.
+      options:
+        - Spec-Up-T term files
+        - ReSpec definitions (W3C style)
+        - A glossary page or Markdown
+        - Defined in the body text only
+        - Not sure
+    validations:
+      required: false
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: For example CC BY 4.0, or the W3C document licence. Leave empty if you don't know.
+    validations:
+      required: false

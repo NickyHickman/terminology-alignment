@@ -1,0 +1,86 @@
+name: Amend a term
+description: Propose a change to the definition, usage note or example of an existing term.
+title: "[Amend term] "
+labels: ["terminology", "term-amend"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to change an existing term. Please read [the method](https://github.com/NickyHickman/terminology-alignment/blob/main/method.md) first.
+        To rename, split or merge a term, use **Retire a term** together with **Add a term**, and link the issues.
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: Include its register ID (for example TA-001) if it has one.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: Quote it, with a link to where it is defined.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Editorial or substantive?
+      description: Substantive if it changes what the term covers, or anything a conformance test could check. If in doubt, choose substantive.
+      options:
+        - Substantive
+        - Editorial
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner of the term
+      options:
+        - Credentials TF
+        - Trust Task Protocols TF
+        - ZKP TF
+        - VTI editors
+        - HTX TF
+        - Risk Assessment & Harms Prevention TF
+        - R-Cards TF
+        - Agent Names TF
+        - Glossary editors (shared term)
+        - ToIP Main Glossary (Concepts and Terminology WG)
+        - Not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: usedby
+    attributes:
+      label: Where the term is used
+      description: Substantive changes are notified to each of these.
+      options:
+        - label: Credentials specification
+        - label: Trust Tasks specification
+        - label: ZKP specification
+        - label: VTI specification
+        - label: HTX
+        - label: RAHP toolkit
+        - label: First Person Project white paper
+        - label: DTG Glossary or ToIP Main Glossary
+        - label: Other, or not sure
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirement sentences affected
+      description: Any MUST, SHOULD or MAY sentences that use the term, with links. Leave empty if you don't know.
+    validations:
+      required: false

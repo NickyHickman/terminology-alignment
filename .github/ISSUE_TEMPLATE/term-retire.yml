@@ -1,0 +1,71 @@
+name: Retire a term
+description: Propose that a term is no longer used.
+title: "[Retire term] "
+labels: ["terminology", "term-retire"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to stop using a term. Please read [the method](https://github.com/NickyHickman/terminology-alignment/blob/main/method.md) first.
+        A retired term keeps its page as a pointer to its replacement, so that links keep working and the word is not reused with a new meaning by accident.
+        Retirements have a 14-day objection period after the groups that use the term are notified.
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: Include its register ID (for example TA-001) if it has one.
+    validations:
+      required: true
+  - type: textarea
+    id: replacement
+    attributes:
+      label: Use instead
+      description: The term or terms to use instead, or why none is needed. For a split or merge, link the Add issues.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner of the term
+      options:
+        - Credentials TF
+        - Trust Task Protocols TF
+        - ZKP TF
+        - VTI editors
+        - HTX TF
+        - Risk Assessment & Harms Prevention TF
+        - R-Cards TF
+        - Agent Names TF
+        - Glossary editors (shared term)
+        - ToIP Main Glossary (Concepts and Terminology WG)
+        - Not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: usedby
+    attributes:
+      label: Where the term is used
+      description: Each of these needs a tracking issue to update its text.
+      options:
+        - label: Credentials specification
+        - label: Trust Tasks specification
+        - label: ZKP specification
+        - label: VTI specification
+        - label: HTX
+        - label: RAHP toolkit
+        - label: First Person Project white paper
+        - label: DTG Glossary or ToIP Main Glossary
+        - label: Other, or not sure
+  - type: input
+    id: date
+    attributes:
+      label: Proposed retirement date
+      description: Until then the term is marked deprecated, with "use ... instead".
+    validations:
+      required: false

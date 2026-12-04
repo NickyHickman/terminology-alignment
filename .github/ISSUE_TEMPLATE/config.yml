@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Terminology discussions
+    url: https://github.com/trustoverip/dtgwg-general/discussions/categories/terminology
+    about: Not ready for a term issue yet? Start or join a Discussion here.

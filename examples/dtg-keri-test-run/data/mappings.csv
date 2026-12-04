@@ -1,0 +1,410 @@
+concept_id,term_id,alignment,relation,note,difference,confidence,checked_by
+TA-001,dtg-cred-spec:entity,Aligned,,Proposed reference; open because entity and party are defined in terms of each other (see 05-anchor.md).,none,high,not yet reviewed
+TA-001,dtg-architecture-baseline:actor,"Similar, different words",,"Baseline's 'actor' is the real-world participant behind a DTG presence; its actor types (people, communities, devices, agents) match the kinds of entity Credentials lists.",editorial,medium,not yet reviewed
+TA-001,dtg-architecture-baseline:entity,Aligned,,"Used as 'Actor / Entity', not defined.",none,low,not yet reviewed
+TA-001,dtg-trust-tasks-spec:entity,Aligned,,"Used, not defined: the entity a proof's key resolves to.",none,medium,not yet reviewed
+TA-001,dtg-vti-spec:actor,"Similar, different words",,"Used in VTI-CMP-032 for one who acts, not defined.",editorial,low,not yet reviewed
+TA-001,dtg-cred-spec:actor,"Similar, different words",,"Used, not defined.",editorial,low,not yet reviewed
+TA-001,dtg-trust-tasks-spec:actor,"Similar, different words",,"Used, not defined.",editorial,low,not yet reviewed
+TA-001,dtg-zkp-tf:entity,Aligned,,"'A node or legal entity': used, not defined.",none,low,not yet reviewed
+TA-001,dtg-fpp-white-paper:entity,Aligned,,Used for a governing body; not defined.,none,low,not yet reviewed
+TA-001,toip-main-glossary:entity,,Broader,'Someone or something that is known to exist': covers things that cannot take part.,substantive,high,not yet reviewed
+TA-001,essif-lab-framework:entity,,Broader,"Same wording as ToIP, which credits eSSIF-Lab.",substantive,high,not yet reviewed
+TA-001,toip-general-glossary:entity,,Broader,A pointer to the eSSIF-Lab glossary.,substantive,medium,not yet reviewed
+TA-001,w3c-vcdm-2.0:entity,,Broader,Anything that can be referenced in statements.,substantive,high,not yet reviewed
+TA-001,toip-main-glossary:actor,,Narrower,ToIP: 'an entity that can act ... but not organizations'. DTG's actors include communities.,substantive,high,not yet reviewed
+TA-001,essif-lab-framework:actor,,Narrower,As ToIP: excludes organizations.,substantive,high,not yet reviewed
+TA-001,essif-lab-framework:peer-actor,,Narrower,An actor in a communication session.,editorial,medium,not yet reviewed
+TA-001,keri-acdc-spec:entity,,Broader,Ordinary English: 'any entity then MAY verify'.,editorial,low,not yet reviewed
+TA-001,keri-did-webs:entity,,Related,'controlling entity': the entity behind a controller.,editorial,low,not yet reviewed
+TA-002,dtg-trust-tasks-spec:party,Aligned,,Proposed reference; open until DTG decides whether a device or agent can be a party (see 05-anchor.md).,none,high,not yet reviewed
+TA-002,dtg-cred-spec:party,Aligned,,"Used, not defined; 'third party' in the ordinary sense.",none,medium,not yet reviewed
+TA-002,dtg-vti-spec:party,Aligned,,Used as a table heading for privacy roles.,none,low,not yet reviewed
+TA-002,dtg-vsc-registry:party,Aligned,,A VTN 'may list a party without asking it'.,none,medium,not yet reviewed
+TA-002,dtg-zkp-spec:party,Aligned,,"Used, not defined.",none,medium,not yet reviewed
+TA-002,dtg-zkp-tf:party,Aligned,,"Used, not defined.",none,low,not yet reviewed
+TA-002,dtg-fpp-white-paper:party,Aligned,,"Used, not defined.",none,low,not yet reviewed
+TA-002,dtg-architecture-baseline:party,Aligned,,"Umbrella README: 'Every party controls their own portable subgraph ... through their own digital agents' reads party as a principal (a person or organization), narrower than Trust Tasks' party.",editorial,low,not yet reviewed
+TA-002,toip-main-glossary:party,,Narrower,Autonomous entities only (natural persons and organizations); excludes devices and agents.,substantive,high,not yet reviewed
+TA-002,essif-lab-framework:party,,Narrower,As ToIP.,substantive,high,not yet reviewed
+TA-002,essif-lab-framework:peer-party,,Narrower,A party in the same business transaction.,editorial,medium,not yet reviewed
+TA-002,toip-main-glossary:thing,,Related,ToIP: a thing 'cannot be a party'. DTG has no 'thing' and treats devices as parties.,substantive,high,not yet reviewed
+TA-002,toip-main-glossary:natural-thing,,Related,Kind of thing; see thing.,editorial,medium,not yet reviewed
+TA-002,toip-main-glossary:man-made-thing,,Related,Kind of thing; see thing.,editorial,medium,not yet reviewed
+TA-002,toip-main-glossary:counterparty,,Narrower,Relative position of a party.,editorial,medium,not yet reviewed
+TA-002,toip-main-glossary:first-party,,Narrower,Relative position of a party.,editorial,medium,not yet reviewed
+TA-002,toip-main-glossary:second-party,,Narrower,Relative position of a party.,editorial,medium,not yet reviewed
+TA-002,toip-main-glossary:third-party,,Narrower,Relative position of a party.,editorial,medium,not yet reviewed
+TA-002,toip-main-glossary:relying-party,,Narrower,A party in a specific role.,editorial,medium,not yet reviewed
+TA-002,keri-wot-terms:party,,Close match,'An entity who participates or is concerned in an action'.,editorial,medium,not yet reviewed
+TA-002,keri-dossier-spec:bridging-party,,Narrower,A party in a specific bridging role.,editorial,medium,not yet reviewed
+TA-003,dtg-cred-spec:dtg-node,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-003,dtg-glossary-gdoc:dtg-node,"Same word, different meaning",,Four node types; no VTNs or services. Out of date against Credentials.,substantive,high,not yet reviewed
+TA-003,dtg-architecture-baseline:dtg-node-view,"Similar, different words",,Baseline insists a node view is not the actor nor its VTA; consistent with 'represents an entity'.,editorial,medium,not yet reviewed
+TA-003,toip-main-glossary:node,,Related,Telecommunications node: a different kind of thing.,substantive,high,not yet reviewed
+TA-003,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text.",,medium,not yet reviewed
+TA-004,dtg-architecture-baseline:dtg-presence,One source only,,Only the baseline uses it.,,high,not yet reviewed
+TA-005,dtg-fpp-white-paper:person-dtg-node-type,Aligned,,DTG reference: 'A natural person'.,none,high,not yet reviewed
+TA-005,dtg-vti-spec:person,Aligned,,"Used, not defined.",none,medium,not yet reviewed
+TA-005,toip-main-glossary:natural-person,,Close match,Legal-personality wording; same set.,editorial,high,not yet reviewed
+TA-005,toip-main-glossary:person,,Close match,'See natural person'.,editorial,high,not yet reviewed
+TA-005,essif-lab-framework:human-being,,Close match,"Also classed as party, actor and jurisdiction.",editorial,medium,not yet reviewed
+TA-005,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text.",,medium,not yet reviewed
+TA-006,dtg-vti-spec:organisation,Aligned,,"Used, not defined.",none,medium,not yet reviewed
+TA-006,dtg-trust-tasks-spec:organization,Aligned,,"Used, not defined; American spelling.",editorial,medium,not yet reviewed
+TA-006,dtg-zkp-tf:legal-entity,"Similar, different words",,"'A node or legal entity': used, not defined.",editorial,low,not yet reviewed
+TA-006,toip-main-glossary:organization,,Close match,A party made of a group of parties.,editorial,medium,not yet reviewed
+TA-006,essif-lab-framework:organization,,Close match,As ToIP.,editorial,medium,not yet reviewed
+TA-006,toip-main-glossary:legal-entity,,Narrower,Recognised as having legal rights and duties.,editorial,medium,not yet reviewed
+TA-006,toip-main-glossary:legal-person,,Related,"Legal personality, includes natural persons.",editorial,medium,not yet reviewed
+TA-006,toip-general-glossary:legal-entity,,Narrower,Legally or financially responsible parties.,editorial,medium,not yet reviewed
+TA-006,essif-lab-framework:legal-entity,,Narrower,Registered in a jurisdiction.,editorial,medium,not yet reviewed
+TA-006,keri-wot-terms:legal-entity,,Narrower,Same wording as the ToIP General glossary; the vLEI ecosystem's Legal Entity.,editorial,medium,not yet reviewed
+TA-007,dtg-fpp-white-paper:device-dtg-node-type,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-007,dtg-vti-spec:device,Aligned,,Used for a principal's or approver's devices.,none,medium,not yet reviewed
+TA-007,dtg-cred-spec:device,Aligned,,"Used, not defined.",none,medium,not yet reviewed
+TA-007,toip-main-glossary:man-made-thing,,Broader,"A device is a man-made thing in ToIP, and so cannot be a party there.",substantive,medium,not yet reviewed
+TA-007,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text.",,medium,not yet reviewed
+TA-008,dtg-fpp-white-paper:service-dtg-node-type,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-008,dtg-cred-spec:dtg-node,Aligned,,"Lists services, 'an operated endpoint that holds its own identifier'.",none,medium,not yet reviewed
+TA-008,dtg-vti-spec:host-service,"Same word, different meaning",,A host service is not a node; a reader may take 'service' in a node list to include it.,substantive,medium,not yet reviewed
+TA-009,dtg-architecture-baseline:ai-agent,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-009,dtg-fpp-white-paper:agent-dtg-node-type,"Similar, different words",,'Agent' node type includes AI agents and 'can accept delegated authority'; consistent.,editorial,medium,not yet reviewed
+TA-009,dtg-fpp-white-paper:software-agent,"Similar, different words",,Cites the Wikipedia definition.,editorial,low,not yet reviewed
+TA-009,dtg-rahp-toolkit:machine-agent,"Similar, different words",,Always 'operating under delegated authority': excludes an agent with its own standing.,substantive,medium,not yet reviewed
+TA-009,dtg-vti-spec:software-agent,"Similar, different words",,VTI-VTA-040: a software agent acting for the principal MUST have its own identifier and entry.,editorial,medium,not yet reviewed
+TA-009,dtg-cred-spec:ai-agent,Aligned,,"Used, not defined.",none,medium,not yet reviewed
+TA-009,dtg-zkp-spec:ai-agent,Aligned,,"Used, not defined.",none,low,not yet reviewed
+TA-009,toip-main-glossary:software-agent,,Close match,Acts 'for a user or other program in a relationship of agency'.,editorial,medium,not yet reviewed
+TA-009,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text. (KERI 'agent' is a key-hosting service; see TA-013.)",,medium,not yet reviewed
+TA-010,dtg-vti-spec:client,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-010,dtg-vti-spec:on-behalf-of,Aligned,,VTI-VTA-002: a VTA performs key operations on behalf of an authorized caller.,none,medium,not yet reviewed
+TA-010,dtg-trust-tasks-registry:role-client-acting-for-the-principal,Aligned,,Declared in 69 specification files.,none,high,not yet reviewed
+TA-010,dtg-trust-tasks-registry:role-management-client-hcp-acting-for-the-context-subject-or-a-delegate,Aligned,,,none,medium,not yet reviewed
+TA-010,dtg-trust-tasks-registry:role-management-client-hcp-acting-for-the-authorizing-principal,Aligned,,,none,medium,not yet reviewed
+TA-010,dtg-trust-tasks-registry:role-agent,Aligned,,Party role 'Agent' in 78 files; no definition.,editorial,low,not yet reviewed
+TA-010,dtg-rahp-toolkit:on-behalf-of,Aligned,,Persona goal: act 'within explicitly authorised credential scopes'.,none,medium,not yet reviewed
+TA-010,dtg-fpp-white-paper:on-behalf-of,Aligned,,'AI agents can also work on behalf of a community'.,none,low,not yet reviewed
+TA-010,dtg-zkp-tf:on-behalf-of,Aligned,,,none,medium,not yet reviewed
+TA-010,dtg-zkp-tf:acting-for,Aligned,,,none,medium,not yet reviewed
+TA-010,dtg-zkp-spec:acting-for,Aligned,,,none,low,not yet reviewed
+TA-010,toip-main-glossary:agent,,Close match,'An actor that is executing an action on behalf of a party'.,editorial,high,not yet reviewed
+TA-010,essif-lab-framework:agent,,Close match,Same wording; ToIP credits eSSIF-Lab.,editorial,high,not yet reviewed
+TA-010,essif-lab-framework:peer-agent,,Related,,editorial,medium,not yet reviewed
+TA-010,toip-main-glossary:capability,,Related,'ability ... to perform a specific action on behalf of party'.,editorial,medium,not yet reviewed
+TA-010,keri-suite-glossary:agent,,Close match,A tref of the ToIP 'agent'.,editorial,medium,not yet reviewed
+TA-010,keri-suite-glossary:end-role,,Related,'an authorization for one AID to serve in a role for another AID'.,substantive,medium,not yet reviewed
+TA-010,keri-wot-terms:end-role,,Related,As the KSWG glossary.,substantive,medium,not yet reviewed
+TA-010,keri-spec:on-behalf-of,,Related,A remote software agent 'that runs on behalf of the controller' of an AID.,editorial,medium,not yet reviewed
+TA-010,keri-dossier-spec:on-behalf-of,,Related,A service provider signing on behalf of many clients.,editorial,medium,not yet reviewed
+TA-011,dtg-vti-spec:principal,Aligned,,Most-used reading; proposed reference once agreed.,none,high,not yet reviewed
+TA-011,dtg-fpp-white-paper:principal,"Same word, different meaning",,Adds 'ultimate controller' and legal responsibility; VTI lets a software agent be a principal.,substantive,high,not yet reviewed
+TA-011,dtg-vsc-registry:principal,"Same word, different meaning",,"The person the data is about, who asked for the task.",substantive,medium,not yet reviewed
+TA-011,dtg-trust-tasks-registry:role-principal-the-did-the-connection-is-authenticated-as,"Same word, different meaning",,Security-principal sense: whoever the connection is authenticated as.,substantive,high,not yet reviewed
+TA-011,dtg-trust-tasks-registry:role-caller-any-authenticated-principal,"Same word, different meaning",,Security-principal sense.,substantive,high,not yet reviewed
+TA-011,dtg-trust-tasks-registry:role-principal-each-grants-delegate,"Same word, different meaning",,Names the delegate 'principal'.,substantive,high,not yet reviewed
+TA-011,dtg-trust-tasks-registry:role-requester-a-principal-or-a-member-did-or-a-principal-holding-a-session-attach-of-it,"Same word, different meaning",,Security-principal sense.,substantive,medium,not yet reviewed
+TA-011,dtg-trust-tasks-registry:role-the-principals-vta,Aligned,,,none,high,not yet reviewed
+TA-011,dtg-trust-tasks-registry:role-vta-principal,Aligned,,,none,medium,not yet reviewed
+TA-011,dtg-trust-tasks-registry:role-principal,Aligned,,Bare 'Principal'; reading not stated.,editorial,low,not yet reviewed
+TA-011,dtg-trust-tasks-spec:principal,Aligned,,'a supervising principal'.,none,medium,not yet reviewed
+TA-011,dtg-cred-spec:principal,Aligned,,Design note (non-normative).,none,medium,not yet reviewed
+TA-011,dtg-zkp-spec:principal,Aligned,,Root of a delegation chain.,none,medium,not yet reviewed
+TA-011,dtg-zkp-tf:principal,Aligned,,'an agent acts for a human principal'.,none,medium,not yet reviewed
+TA-011,toip-main-glossary:principal,,Narrower,A party (natural persons and organizations) for whom an actor acts; excludes a software agent as principal.,substantive,high,not yet reviewed
+TA-011,essif-lab-framework:principal,,Narrower,As ToIP; a role held only while an action is executed.,substantive,high,not yet reviewed
+TA-011,keri-suite-glossary:controller,,Related,Not a counterpart: the KERI controller controls an AID's keys and KEL; DTG's principal is represented by a VTA. An implementer must not map one to the other.,substantive,high,not yet reviewed
+TA-011,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text. KERI has no 'principal'.",,high,not yet reviewed
+TA-012,dtg-cred-spec:verifiable-delegation-credential,Aligned,,Credentials' model; candidate reference (it is the only DTG definition of delegation itself).,none,high,not yet reviewed
+TA-012,dtg-cred-spec:delegator,Aligned,,"The VDC issuer: person, device, agent, VTC or persona.",none,high,not yet reviewed
+TA-012,dtg-cred-spec:delegation,Aligned,,"Design note: 'a short-lived, single-hop appointment' (non-normative).",none,medium,not yet reviewed
+TA-012,dtg-cred-spec:on-behalf-of,Aligned,,A VSC 'does not authorize acting on behalf of another party'.,none,medium,not yet reviewed
+TA-012,dtg-cred-spec:acting-for,Aligned,,,none,medium,not yet reviewed
+TA-012,dtg-vti-spec:delegate,"Same word, different meaning",,'by no other means' excludes a VDC; authority-ceiling model rather than attribution to the delegator.,substantive,high,not yet reviewed
+TA-012,dtg-vti-spec:delegator,"Same word, different meaning",,"VTI-ACL-071, the authority-ceiling rule.",substantive,high,not yet reviewed
+TA-012,dtg-vti-spec:delegation,"Same word, different meaning",,A delegation held by a VTA in a trust context (an entry).,substantive,medium,not yet reviewed
+TA-012,dtg-vti-spec:acting-for,"Same word, different meaning",,A key 'acting for the approver ... or any other delegation'.,substantive,medium,not yet reviewed
+TA-012,dtg-trust-tasks-spec:delegation,Aligned,,Listed among conditions; not defined.,editorial,low,not yet reviewed
+TA-012,dtg-trust-tasks-registry:role-subject-or-delegate,"Same word, different meaning",,VTI's ACE model.,substantive,medium,not yet reviewed
+TA-012,dtg-trust-tasks-registry:role-identity-or-a-key-delegated-to-act-for-it,"Same word, different meaning",,Delegation to a key.,substantive,medium,not yet reviewed
+TA-012,dtg-zkp-spec:delegator,Aligned,,Follows Credentials' privacy considerations.,none,medium,not yet reviewed
+TA-012,dtg-zkp-tf:delegation,Aligned,,'each hop's grant nests inside its parent's': attenuation wording.,editorial,low,not yet reviewed
+TA-012,dtg-zkp-tf:delegate,Aligned,,Bullet 'delegate/agent'.,editorial,low,not yet reviewed
+TA-012,dtg-htx-taxonomy:delegation,"Same word, different meaning",,'Grant limited authority': delegation as an authority grant.,substantive,medium,not yet reviewed
+TA-012,dtg-architecture-baseline:delegated-control,"Similar, different words",,"'act on their behalf, within explicitly granted permissions'.",editorial,medium,not yet reviewed
+TA-012,dtg-architecture-baseline:delegate,Aligned,,Used as a verb.,editorial,low,not yet reviewed
+TA-012,dtg-architecture-baseline:delegation,Aligned,,'act under delegation'.,editorial,low,not yet reviewed
+TA-012,dtg-fpp-white-paper:delegator,"Similar, different words",,"Calls the receiving party the 'delegatee', Credentials says 'delegate'.",editorial,medium,not yet reviewed
+TA-012,dtg-fpp-white-paper:verifiable-delegation-credential,Aligned,,,none,medium,not yet reviewed
+TA-012,dtg-fpp-white-paper:delegation,"Same word, different meaning",,"Delegation between trust registries, as in DNS.",substantive,medium,not yet reviewed
+TA-012,toip-main-glossary:delegation,,Close match,"Second sense: authorizing a second party to act for or on behalf of the first, by a delegation credential that 'gives a certain set of capabilities': an authority-transfer model.",substantive,high,not yet reviewed
+TA-012,toip-main-glossary:delegator,,Close match,,editorial,high,not yet reviewed
+TA-012,toip-main-glossary:delegatee,,Close match,Credentials says 'delegate'.,editorial,high,not yet reviewed
+TA-012,toip-main-glossary:delegation-credential,,Close match,,editorial,medium,not yet reviewed
+TA-012,essif-lab-framework:delegate,,Related,Transfers obligations 'including the associated accountability' to the delegatee: opposite attribution.,substantive,high,not yet reviewed
+TA-012,essif-lab-framework:mandate,,Close match,"'in the name of, and under responsibility/accountability of' the mandator: closest to the VDC.",substantive,high,not yet reviewed
+TA-012,w3c-did-1.0:did-delegate,,Related,Permission to use a verification method of a DID.,substantive,high,not yet reviewed
+TA-012,keri-suite-glossary:delegation,,Related,"A tref of ToIP 'delegation', but KERI's body use is delegation of an AID's establishment events.",substantive,high,not yet reviewed
+TA-012,keri-suite-glossary:delegated-identifier,,Related,Identifier delegation; a false friend.,substantive,high,not yet reviewed
+TA-012,keri-suite-glossary:cooperative-delegation,,Related,Delegation of identifier prefixes.,substantive,high,not yet reviewed
+TA-012,keri-suite-glossary:nested-cooperative-delegated-identifiers,,Related,,substantive,medium,not yet reviewed
+TA-012,keri-suite-glossary:delegator,,Related,Approves a delegated AID's inception.,substantive,high,not yet reviewed
+TA-012,keri-suite-glossary:delegatee,,Related,Requests delegation during a delegated AID inception.,substantive,high,not yet reviewed
+TA-012,keri-wot-terms:delegation,,Related,Quotes ToIP's first sense (elected or appointed persons).,substantive,medium,not yet reviewed
+TA-012,keri-wot-terms:delegated-identifier,,Related,,substantive,high,not yet reviewed
+TA-012,keri-wot-terms:cooperative-delegation,,Related,,substantive,medium,not yet reviewed
+TA-012,keri-wot-terms:nested-cooperative-delegated-identifiers,,Related,,substantive,medium,not yet reviewed
+TA-012,keri-spec:delegation,,Related,Do-Not-Delegate limits delegations of AIDs.,substantive,high,not yet reviewed
+TA-012,keri-spec:delegator,,Related,Seals the delegated event in its own KEL.,substantive,high,not yet reviewed
+TA-012,keri-spec:delegate-delegatee,,Related,Delegate-Is-Delegator: validators may treat a delegate AID as its delegator; the nearest KERI idea to Credentials' attribution.,substantive,high,not yet reviewed
+TA-012,keri-spec:delegated-identifier,,Related,,substantive,high,not yet reviewed
+TA-012,keri-did-webs:delegated,,Related,Delegated inception events.,substantive,medium,not yet reviewed
+TA-012,keri-acdc-spec:delegation,,Related,Targeted ACDCs may carry delegations.,editorial,medium,not yet reviewed
+TA-012,keri-acdc-spec:delegate,,Related,Delegation of authority through issuer-issuee chains; see TA-013.,substantive,medium,not yet reviewed
+TA-012,keri-dossier-spec:delegation,,Related,A dossier issued under a delegation.,editorial,medium,not yet reviewed
+TA-013,dtg-vti-spec:authority,Aligned,,Power sense; reading proposed for the reference.,none,medium,not yet reviewed
+TA-013,dtg-vti-spec:access-control-entry,"Similar, different words",,'The artefact in which authority is held'.,editorial,high,not yet reviewed
+TA-013,dtg-cred-spec:verifiable-authority-credential,"Similar, different words",,A credential that confers authority.,editorial,high,not yet reviewed
+TA-013,dtg-cred-spec:authority,Aligned,,,none,medium,not yet reviewed
+TA-013,dtg-trust-tasks-spec:authority,Aligned,,'Authority is checked when it is used'.,none,medium,not yet reviewed
+TA-013,dtg-vsc-registry:authority,Aligned,,,none,medium,not yet reviewed
+TA-013,dtg-trust-tasks-registry:role-granting-authority,"Same word, different meaning",,Party sense: the granter.,substantive,medium,not yet reviewed
+TA-013,dtg-trust-tasks-registry:role-issuing-authority,"Same word, different meaning",,Party sense.,substantive,medium,not yet reviewed
+TA-013,dtg-trust-tasks-registry:role-changing-authority,"Same word, different meaning",,Party sense.,substantive,medium,not yet reviewed
+TA-013,dtg-trust-tasks-registry:role-verifiable-trust-agent-consent-authority,"Same word, different meaning",,Party sense.,substantive,medium,not yet reviewed
+TA-013,dtg-fpp-white-paper:authority,"Same word, different meaning",,'a governing authority ... (also called a governing body)'.,substantive,medium,not yet reviewed
+TA-013,toip-main-glossary:authority,,Related,Party sense only.,substantive,high,not yet reviewed
+TA-013,essif-lab-framework:authority,,Related,Party sense only.,substantive,high,not yet reviewed
+TA-013,toip-general-glossary:authority,,Related,A link to the ToIP glossary.,substantive,medium,not yet reviewed
+TA-013,toip-main-glossary:administering-authority,,Related,'See: administering body'.,editorial,medium,not yet reviewed
+TA-013,toip-main-glossary:governing-authority,,Related,'See: governing body'.,editorial,medium,not yet reviewed
+TA-013,toip-main-glossary:organizational-authority,,Related,,editorial,medium,not yet reviewed
+TA-013,toip-main-glossary:authorization,,Related,A verification process.,editorial,medium,not yet reviewed
+TA-013,toip-general-glossary:authorization,,Related,,editorial,medium,not yet reviewed
+TA-013,w3c-cid-1.0:authorization,,Related,Proving to a verifier that one is allowed to act.,editorial,medium,not yet reviewed
+TA-013,keri-wot-terms:authority,,Related,A link to the ToIP glossary.,substantive,medium,not yet reviewed
+TA-013,keri-wot-terms:authorization,,Related,,editorial,medium,not yet reviewed
+TA-013,keri-acdc-spec:chain-of-authority,,Close match,Issuer-to-issuee chains in which authority may be delegated or attenuated; compare VAC attenuation.,substantive,medium,not yet reviewed
+TA-013,keri-acdc-spec:delegate,,Close match,'an Issuer MAY delegate authority to an Issuee'.,substantive,medium,not yet reviewed
+TA-013,keri-dossier-spec:authority,,Close match,The party 'whose authority the dossier is exercised under'.,editorial,medium,not yet reviewed
+TA-013,keri-suite-glossary:control-authority,,Related,Authority over an identifier.,substantive,medium,not yet reviewed
+TA-013,keri-wot-terms:control-authority,,Related,,substantive,medium,not yet reviewed
+TA-014,dtg-vti-spec:approver,"Similar, different words",,Acts on behalf of a community only to satisfy a consent requirement.,substantive,low,not yet reviewed
+TA-014,toip-main-glossary:authorized-organizational-representative,,Related,,substantive,medium,not yet reviewed
+TA-014,keri-suite-glossary:designated-authorized-representative,,Related,,substantive,medium,not yet reviewed
+TA-014,keri-wot-terms:designated-authorized-representative,,Related,,substantive,medium,not yet reviewed
+TA-014,keri-wot-terms:official-organizational-role,,Related,vLEI role credential holder.,substantive,medium,not yet reviewed
+TA-014,keri-wot-terms:engagement-context-role,,Related,vLEI role credential holder.,substantive,medium,not yet reviewed
+TA-015,dtg-vti-spec:capability,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-015,toip-main-glossary:capability,,Close match,Ability to act on behalf of a party; not tied to a role ceiling.,substantive,medium,not yet reviewed
+TA-015,essif-lab-framework:capability,,Related,A business capability of a party.,substantive,medium,not yet reviewed
+TA-016,dtg-vti-spec:act-scope,One source only,,,,high,not yet reviewed
+TA-016,dtg-vti-spec:approve-scope,One source only,,,,high,not yet reviewed
+TA-017,dtg-vti-spec:role,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-017,dtg-trust-tasks-spec:role,Aligned,,A role change in an ACL.,none,medium,not yet reviewed
+TA-017,toip-main-glossary:role,,Broader,Any set of characteristics an entity has in a context.,substantive,high,not yet reviewed
+TA-017,essif-lab-framework:role,,Broader,,substantive,high,not yet reviewed
+TA-017,toip-main-glossary:role-credential,,Related,,editorial,medium,not yet reviewed
+TA-017,toip-main-glossary:trusted-role,,Related,,editorial,medium,not yet reviewed
+TA-018,dtg-cred-spec:controller,Aligned,,"'ordinarily the issuer itself, but need not be'.",none,medium,not yet reviewed
+TA-018,dtg-trust-tasks-spec:verifiable-identifier,Aligned,,'A string identifier whose controller is verifiable'.,none,high,not yet reviewed
+TA-018,dtg-trust-tasks-spec:controller,Aligned,,Controller document.,none,medium,not yet reviewed
+TA-018,dtg-vti-spec:controller,Aligned,,,none,low,not yet reviewed
+TA-018,dtg-zkp-spec:controller,Aligned,,'independent key controllers'.,none,low,not yet reviewed
+TA-018,dtg-zkp-tf:controller,Aligned,,,none,low,not yet reviewed
+TA-018,dtg-fpp-white-paper:controller,Aligned,,Quotes the ToIP VID definition.,none,medium,not yet reviewed
+TA-018,dtg-architecture-baseline:controller,"Same word, different meaning",,"Controllers of a DTG node, not of an identifier.",substantive,low,not yet reviewed
+TA-018,dtg-trust-tasks-registry:role-account-controller-or-administrator,Aligned,,,editorial,low,not yet reviewed
+TA-018,w3c-cid-1.0:controller,,Close match,Reference meaning assumed for DTG.,none,high,not yet reviewed
+TA-018,w3c-did-1.0:did-controller,,Close match,,editorial,high,not yet reviewed
+TA-018,toip-main-glossary:controller,,Close match,,editorial,medium,not yet reviewed
+TA-018,toip-main-glossary:did-controller,,Close match,,editorial,high,not yet reviewed
+TA-018,toip-main-glossary:toip-controller,,Close match,,editorial,medium,not yet reviewed
+TA-018,toip-main-glossary:identity-controller,,Related,"Controls an identity, not an identifier.",substantive,medium,not yet reviewed
+TA-018,toip-main-glossary:device-controller,,Related,,substantive,medium,not yet reviewed
+TA-018,toip-main-glossary:control-authority,,Related,,editorial,medium,not yet reviewed
+TA-018,essif-lab-framework:controller,,Related,A role in ensuring an entity behaves a certain way.,substantive,medium,not yet reviewed
+TA-018,essif-lab-framework:controllership,,Related,,substantive,medium,not yet reviewed
+TA-018,essif-lab-framework:control,,Related,,substantive,low,not yet reviewed
+TA-018,keri-suite-glossary:controller,,Close match,Proves control through the AID's KEL and may be a set (multi-sig); otherwise the same role.,substantive,high,not yet reviewed
+TA-018,keri-wot-terms:controller,,Close match,As the KSWG glossary.,substantive,high,not yet reviewed
+TA-018,keri-spec:controller,,Close match,A tref of the KSWG glossary.,substantive,high,not yet reviewed
+TA-018,keri-acdc-spec:controller,,Close match,A tref.,substantive,high,not yet reviewed
+TA-018,keri-did-webs:controller,,Close match,A tref; did:webs bridges the KERI controller and the DID controller.,substantive,high,not yet reviewed
+TA-018,keri-acdc-spec:on-behalf-of,,Related,Controllers 'make statements on behalf of the associated AID'.,editorial,medium,not yet reviewed
+TA-018,keri-suite-glossary:rotation-authority,,Related,,substantive,medium,not yet reviewed
+TA-018,keri-wot-terms:rotation-authority,,Related,,substantive,medium,not yet reviewed
+TA-019,dtg-vti-spec:subject,One source only,,"Conflicts in wording with TA-020; same word, two concepts.",,high,not yet reviewed
+TA-019,dtg-trust-tasks-registry:role-subject,Aligned,,Party role in ACL tasks.,editorial,low,not yet reviewed
+TA-019,dtg-trust-tasks-registry:role-invited-subject,Aligned,,,editorial,low,not yet reviewed
+TA-020,dtg-cred-spec:subject,Aligned,,Credential subject.,none,medium,not yet reviewed
+TA-020,dtg-trust-tasks-spec:subject,Aligned,,,editorial,low,not yet reviewed
+TA-020,w3c-vcdm-2.0:subject,,Close match,Reference meaning.,none,high,not yet reviewed
+TA-020,w3c-did-1.0:did-subject,,Close match,,editorial,high,not yet reviewed
+TA-020,w3c-cid-1.0:subject,,Close match,,editorial,high,not yet reviewed
+TA-020,toip-main-glossary:subject,,Close match,,editorial,high,not yet reviewed
+TA-020,toip-main-glossary:did-subject,,Close match,,editorial,high,not yet reviewed
+TA-020,toip-main-glossary:data-subject,,Narrower,Natural persons only (GDPR).,editorial,medium,not yet reviewed
+TA-020,essif-lab-framework:subject,,Close match,,editorial,medium,not yet reviewed
+TA-020,keri-suite-glossary:issuee,,Close match,The entity to which an ACDC's claims are asserted.,substantive,medium,not yet reviewed
+TA-020,keri-wot-terms:issuee,,Close match,,substantive,medium,not yet reviewed
+TA-020,keri-acdc-spec:issuee,,Close match,A tref.,substantive,medium,not yet reviewed
+TA-021,dtg-cred-spec:holder,Aligned,,,none,high,not yet reviewed
+TA-021,dtg-zkp-tf:holder,Aligned,,,none,medium,not yet reviewed
+TA-021,dtg-vti-spec:holder,"Same word, different meaning",,`holder` is a capability 'marked additive because no role implies it'.,substantive,high,not yet reviewed
+TA-021,dtg-trust-tasks-registry:role-holder,Aligned,,,editorial,low,not yet reviewed
+TA-021,w3c-vcdm-2.0:holder,,Close match,Reference meaning.,none,high,not yet reviewed
+TA-021,toip-main-glossary:holder,,Close match,'A role an agent performs' as controller of keys and credentials.,editorial,medium,not yet reviewed
+TA-021,essif-lab-framework:holder,,Related,"A component, not a party.",substantive,medium,not yet reviewed
+TA-021,keri-suite-glossary:issuee,,Related,ACDC has no separate holder; the issuee holds.,substantive,medium,not yet reviewed
+TA-022,dtg-trust-tasks-spec:issuer,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-022,dtg-trust-tasks-spec:producer,"Similar, different words",,'Synonym: issuer when referring to the value carried in the document's issuer member'.,editorial,high,not yet reviewed
+TA-022,dtg-vti-spec:issuer,Aligned,,,none,medium,not yet reviewed
+TA-022,w3c-vcdm-2.0:issuer,,Close match,,editorial,high,not yet reviewed
+TA-022,toip-main-glossary:issuer,,Close match,,editorial,medium,not yet reviewed
+TA-022,essif-lab-framework:issuer,,Related,"A component, not a party.",substantive,medium,not yet reviewed
+TA-022,keri-suite-glossary:issuer,,Close match,Asserts claims and creates an ACDC.,editorial,high,not yet reviewed
+TA-022,keri-wot-terms:issuer,,Close match,,editorial,high,not yet reviewed
+TA-022,keri-acdc-spec:issuer,,Close match,A tref.,editorial,high,not yet reviewed
+TA-023,dtg-trust-tasks-spec:consumer,One source only,,'Synonym: recipient party'.,,high,not yet reviewed
+TA-024,dtg-vti-spec:operator,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-024,dtg-trust-tasks-spec:operator,Aligned,,,none,medium,not yet reviewed
+TA-024,dtg-trust-tasks-registry:role-operator,Aligned,,,none,medium,not yet reviewed
+TA-024,dtg-trust-tasks-registry:role-backup-operator,Aligned,,,none,low,not yet reviewed
+TA-024,dtg-trust-tasks-registry:role-community-operator,Aligned,,,none,low,not yet reviewed
+TA-024,dtg-trust-tasks-registry:role-holder-operator,Aligned,,,none,low,not yet reviewed
+TA-024,keri-suite-glossary:operator,,No counterpart,False friend: an edge-logic operator in ACDC.,,high,not yet reviewed
+TA-024,keri-wot-terms:operator,,No counterpart,False friend.,,high,not yet reviewed
+TA-024,keri-acdc-spec:operator,,No counterpart,False friend (tref).,,high,not yet reviewed
+TA-024,keri-dossier-spec:operator,,No counterpart,False friend (tref).,,high,not yet reviewed
+TA-024,keri-dossier-spec:threshold-operator,,No counterpart,False friend.,,high,not yet reviewed
+TA-024,keri-dossier-spec:revocation-operator,,No counterpart,False friend.,,high,not yet reviewed
+TA-025,dtg-vti-spec:context-administrator,"Same word, different meaning",,'An access control entry with an administrative role'.,substantive,high,not yet reviewed
+TA-025,dtg-vti-spec:super-administrator,"Same word, different meaning",,An access control entry.,substantive,high,not yet reviewed
+TA-025,dtg-trust-tasks-registry:role-administrator,Aligned,,Party sense; majority reading.,none,high,not yet reviewed
+TA-025,dtg-trust-tasks-registry:role-community-administrator,Aligned,,,none,medium,not yet reviewed
+TA-025,dtg-trust-tasks-registry:role-super-administrator,Aligned,,,none,medium,not yet reviewed
+TA-025,dtg-trust-tasks-registry:role-context-administrator,Aligned,,"Same name as VTI's entry, as a party.",none,medium,not yet reviewed
+TA-025,dtg-trust-tasks-registry:role-registry-administrator,Aligned,,,none,low,not yet reviewed
+TA-026,dtg-vti-spec:verifiable-trust-agent,Aligned,,DTG reference (umbrella).,none,high,not yet reviewed
+TA-026,dtg-cred-spec:verifiable-trust-agent,Aligned,,Represents a node; may be one of a VTA network.,editorial,medium,not yet reviewed
+TA-026,dtg-glossary-gdoc:verifiable-trust-agent,Aligned,,Same text as Credentials.,editorial,medium,not yet reviewed
+TA-026,dtg-fpp-white-paper:verifiable-trust-agent,Aligned,,,editorial,medium,not yet reviewed
+TA-026,dtg-cred-spec:local-vta,Aligned,,Specialisation.,none,medium,not yet reviewed
+TA-026,dtg-cred-spec:cloud-vta,Aligned,,Specialisation.,none,medium,not yet reviewed
+TA-026,dtg-glossary-gdoc:local-vta,Aligned,,,editorial,medium,not yet reviewed
+TA-026,dtg-glossary-gdoc:cloud-vta,Aligned,,,editorial,medium,not yet reviewed
+TA-026,dtg-trust-tasks-registry:role-verifiable-trust-agent,Aligned,,,none,medium,not yet reviewed
+TA-026,dtg-trust-tasks-registry:role-executor-verifiable-trust-agent,Aligned,,,none,low,not yet reviewed
+TA-026,toip-main-glossary:digital-agent,,Close match,Acts 'on behalf of its controller' with a wallet.,substantive,medium,not yet reviewed
+TA-026,keri-wot-terms:agent,,Related,'A representative for an identity'; a KERI agent hosts AIDs.,substantive,medium,not yet reviewed
+TA-027,dtg-cred-spec:personal-vta,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-027,dtg-cred-spec:personal-network-manager,"Similar, different words",,'serves as a VTA for an individual person'.,editorial,medium,not yet reviewed
+TA-027,dtg-glossary-gdoc:personal-vta,Aligned,,,editorial,high,not yet reviewed
+TA-027,dtg-glossary-gdoc:personal-network-manager,"Similar, different words",,,editorial,medium,not yet reviewed
+TA-028,dtg-cred-spec:community-vta,Aligned,,,none,high,not yet reviewed
+TA-028,dtg-glossary-gdoc:community-vta,Aligned,,,editorial,high,not yet reviewed
+TA-029,dtg-cred-spec:verifiable-trust-service-provider,Aligned,,,none,high,not yet reviewed
+TA-029,dtg-glossary-gdoc:verifiable-trust-service-provider,Aligned,,,editorial,high,not yet reviewed
+TA-030,dtg-cred-spec:persona,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-030,dtg-glossary-gdoc:persona,Aligned,,Names the identifier 'persona DID'.,editorial,high,not yet reviewed
+TA-030,dtg-vti-spec:persona,Aligned,,,none,medium,not yet reviewed
+TA-030,dtg-zkp-spec:persona,Aligned,,,none,medium,not yet reviewed
+TA-030,dtg-zkp-tf:persona,Aligned,,,none,medium,not yet reviewed
+TA-030,dtg-htx-taxonomy:persona,Aligned,,,none,medium,not yet reviewed
+TA-030,dtg-fpp-white-paper:persona,Aligned,,,none,medium,not yet reviewed
+TA-030,dtg-architecture-baseline:persona,Aligned,,P-DID.,none,medium,not yet reviewed
+TA-030,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text.",,medium,not yet reviewed
+TA-031,dtg-vti-spec:persona-did,"Same word, different meaning",,The person's own identity.,substantive,high,not yet reviewed
+TA-031,dtg-glossary-gdoc:persona-did,"Same word, different meaning",,An identifier for a persona asserted to a counterparty.,substantive,high,not yet reviewed
+TA-032,dtg-vti-spec:relationship-did,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-032,dtg-glossary-gdoc:relationship-did,"Same word, different meaning",,Peer-to-peer relationships only.,substantive,medium,not yet reviewed
+TA-033,dtg-trust-tasks-spec:verifiable-identifier,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-033,dtg-cred-spec:dtg-verifiable-identifier,Aligned,,Specialisation: a VID for a DTG node.,none,high,not yet reviewed
+TA-033,dtg-glossary-gdoc:dtg-verifiable-identifier,Aligned,,Lists four DID types that later specs do not use.,editorial,medium,not yet reviewed
+TA-033,toip-main-glossary:verifiable-identifier,,Close match,,editorial,high,not yet reviewed
+TA-033,w3c-cid-1.0:controlled-identifier,,Close match,,editorial,medium,not yet reviewed
+TA-033,toip-main-glossary:autonomic-identifier,,Narrower,,editorial,medium,not yet reviewed
+TA-033,toip-main-glossary:aid,,Narrower,,editorial,medium,not yet reviewed
+TA-033,keri-suite-glossary:autonomic-identifier,,Narrower,Self-certifying; one kind of VID.,editorial,high,not yet reviewed
+TA-033,keri-suite-glossary:aid,,Narrower,,editorial,high,not yet reviewed
+TA-033,keri-wot-terms:autonomic-identifier,,Narrower,,editorial,high,not yet reviewed
+TA-033,keri-spec:autonomic-identifier,,Narrower,A tref.,editorial,high,not yet reviewed
+TA-033,keri-acdc-spec:autonomic-identifier,,Narrower,A tref.,editorial,high,not yet reviewed
+TA-033,keri-cesr-spec:autonomic-identifier,,Narrower,A tref.,editorial,high,not yet reviewed
+TA-033,keri-did-webs:autonomic-identifier,,Narrower,A tref.,editorial,high,not yet reviewed
+TA-033,keri-did-webs:aid-controlled-identifier,,Narrower,Identifiers sharing an AID.,editorial,medium,not yet reviewed
+TA-033,keri-suite-glossary:verifiable-identifier,,Close match,A tref.,editorial,medium,not yet reviewed
+TA-033,keri-did-webs:verifiable-identifier,,Close match,A tref.,editorial,medium,not yet reviewed
+TA-033,keri-wot-terms:verifiable-identifier,,Close match,'verifiable DID': narrower wording.,substantive,medium,not yet reviewed
+TA-034,dtg-vti-spec:member,"Same word, different meaning",,Admission by community decision.,substantive,high,not yet reviewed
+TA-034,dtg-cred-spec:vtc-member,"Same word, different meaning",,Membership by completing the edge.,substantive,high,not yet reviewed
+TA-034,dtg-glossary-gdoc:vtc-member,"Same word, different meaning",,No reverse VMC.,substantive,medium,not yet reviewed
+TA-034,dtg-cred-spec:member,Aligned,,Follows Credentials.,none,medium,not yet reviewed
+TA-034,dtg-cred-spec:vtn-member,Aligned,,Specialisation for VTNs.,none,medium,not yet reviewed
+TA-034,dtg-glossary-gdoc:vtn-member,Aligned,,,editorial,medium,not yet reviewed
+TA-034,dtg-trust-tasks-registry:role-member-or-administrator,Aligned,,,editorial,low,not yet reviewed
+TA-034,toip-main-glossary:governed-party,,Related,A party whose roles are governed by a governance framework.,substantive,medium,not yet reviewed
+TA-034,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text.",,medium,not yet reviewed
+TA-035,dtg-cred-spec:verifiable-trust-community,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-035,dtg-vti-spec:verifiable-trust-community,Aligned,,'A community authority ... the node that decides who is a member'.,editorial,medium,not yet reviewed
+TA-035,dtg-glossary-gdoc:verifiable-trust-community,Aligned,,,editorial,high,not yet reviewed
+TA-035,dtg-fpp-white-paper:verifiable-trust-community-dtg-node-type,Aligned,,,editorial,medium,not yet reviewed
+TA-035,toip-main-glossary:organization,,Related,ToIP organizations are made of parties; VTCs can have devices and agents as members.,substantive,medium,not yet reviewed
+TA-035,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text.",,medium,not yet reviewed
+TA-036,dtg-cred-spec:verifiable-trust-network,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-036,dtg-vti-spec:verifiable-trust-network,Aligned,,,editorial,medium,not yet reviewed
+TA-036,dtg-glossary-gdoc:verifiable-trust-network,"Same word, different meaning",,No nested VTNs.,substantive,medium,not yet reviewed
+TA-037,dtg-cred-spec:vtc-trust-anchor,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-037,dtg-cred-spec:community-trust-anchor,Aligned,,Specialisation.,none,high,not yet reviewed
+TA-037,dtg-cred-spec:initiator,Aligned,,Specialisation.,none,high,not yet reviewed
+TA-037,dtg-cred-spec:vtn-trust-anchor,Aligned,,,none,medium,not yet reviewed
+TA-037,dtg-glossary-gdoc:vtc-trust-anchor,Aligned,,,editorial,high,not yet reviewed
+TA-037,dtg-glossary-gdoc:community-trust-anchor,"Same word, different meaning",,'automatically issued a VMC to become a VTC member'.,substantive,medium,not yet reviewed
+TA-037,dtg-glossary-gdoc:initiator,Aligned,,,editorial,high,not yet reviewed
+TA-037,dtg-glossary-gdoc:vtn-trust-anchor,Aligned,,,editorial,high,not yet reviewed
+TA-038,dtg-vti-spec:recovery-custodian,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-038,dtg-vti-spec:threshold-custodian,Aligned,,A group of recovery custodians.,none,high,not yet reviewed
+TA-038,dtg-trust-tasks-registry:role-key-custodian,Aligned,,,editorial,medium,not yet reviewed
+TA-038,dtg-trust-tasks-registry:role-the-custodian-holding-the-key,Aligned,,,editorial,medium,not yet reviewed
+TA-038,toip-main-glossary:custodian,,Related,A third party with rights and duties to a principal.,substantive,medium,not yet reviewed
+TA-038,keri-spec:custodian,,Related,Holds an identifier's current signing keys.,substantive,medium,not yet reviewed
+TA-039,dtg-architecture-baseline:custodial-control,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-039,dtg-architecture-baseline:sovereign-control,One source only,,The contrasting mode.,,medium,not yet reviewed
+TA-039,toip-main-glossary:custodian,,Close match,Hosts and safeguards a principal's keys and assets.,substantive,medium,not yet reviewed
+TA-039,toip-main-glossary:custodianship-arrangement,,Related,,editorial,medium,not yet reviewed
+TA-039,keri-suite-glossary:custodial-agent,,Close match,Signing authority granted to a custodian that hosts the agent.,substantive,medium,not yet reviewed
+TA-039,keri-wot-terms:custodial-agent,,Close match,,substantive,medium,not yet reviewed
+TA-039,keri-suite-glossary:custodial-rotation,,Related,Split of signing and rotation authority.,substantive,medium,not yet reviewed
+TA-039,keri-wot-terms:custodial-rotation,,Related,,substantive,medium,not yet reviewed
+TA-039,keri-suite-glossary:signing-authority,,Related,'authority to sign on behalf of the controller'.,substantive,medium,not yet reviewed
+TA-039,keri-wot-terms:signing-authority,,Related,,substantive,medium,not yet reviewed
+TA-040,dtg-cred-spec:guardian,Aligned,,The only use in a DTG spec; reading proposed for the reference.,none,medium,not yet reviewed
+TA-040,dtg-rahp-toolkit:carer,Aligned,,Persona goal: identity 'not a proxy created for his carer'.,none,medium,not yet reviewed
+TA-040,dtg-fpp-white-paper:guardian,"Same word, different meaning",,'guardians of AI agents'.,substantive,medium,not yet reviewed
+TA-040,dtg-fpp-white-paper:privacy-guardian-agent,"Same word, different meaning",,"A protective agent, not guardianship.",substantive,medium,not yet reviewed
+TA-040,toip-main-glossary:guardian,,Broader,"Rights and duties in a guardianship arrangement, beyond identifier control.",substantive,high,not yet reviewed
+TA-040,toip-main-glossary:guardianship-arrangement,,Related,,editorial,high,not yet reviewed
+TA-040,toip-main-glossary:guardianship-credential,,Related,,editorial,high,not yet reviewed
+TA-040,toip-main-glossary:dependent,,Related,The person cared for.,editorial,high,not yet reviewed
+TA-040,essif-lab-framework:guardian,,Broader,,substantive,high,not yet reviewed
+TA-040,essif-lab-framework:guardianship,,Related,,editorial,high,not yet reviewed
+TA-040,essif-lab-framework:guardianship-arrangement,,Related,,editorial,high,not yet reviewed
+TA-040,essif-lab-framework:dependent,,Related,,editorial,high,not yet reviewed
+TA-040,w3c-did-1.0:did-delegate,,Related,Its example: 'a parent who controls a child's DID document'.,substantive,medium,not yet reviewed
+TA-040,keri-suite-glossary:,,No counterpart,"Searched the KSWG glossary, WOT-terms and the KSWG specifications' body text.",,medium,not yet reviewed
+TA-041,dtg-fpp-white-paper:fiduciary-trust-agent,Aligned,,DTG reference.,none,high,not yet reviewed
+TA-041,dtg-fpp-white-paper:fiduciary,Aligned,,,none,medium,not yet reviewed
+TA-041,toip-main-glossary:fiduciary,,Broader,Any person in a legal or ethical relationship of trust.,editorial,medium,not yet reviewed
+TA-042,dtg-vti-spec:consent,"Same word, different meaning",,Multi-party approval of an operation.,substantive,high,not yet reviewed
+TA-042,dtg-cred-spec:consent,"Same word, different meaning",,"A member's consent, withdrawn through a status list.",substantive,medium,not yet reviewed
+TA-042,dtg-trust-tasks-spec:consent,Aligned,,Consent as policy.,editorial,medium,not yet reviewed
+TA-042,dtg-architecture-baseline:consent,Aligned,,Principle: intentional trust tasks.,editorial,low,not yet reviewed
+TA-042,dtg-vti-spec:approver,Aligned,,Satisfies a consent requirement.,none,high,not yet reviewed
+TA-043,dtg-trust-tasks-registry:role-owner,Aligned,,,none,medium,not yet reviewed
+TA-043,dtg-trust-tasks-registry:role-did-owner,Aligned,,,none,medium,not yet reviewed
+TA-043,toip-main-glossary:owner,,Close match,,editorial,medium,not yet reviewed
+TA-043,essif-lab-framework:owner,,Close match,,editorial,medium,not yet reviewed
+TA-043,essif-lab-framework:ownership,,Related,,editorial,medium,not yet reviewed
+TA-043,toip-general-glossary:owner,,Close match,A link to the ToIP glossary.,editorial,low,not yet reviewed
+TA-043,toip-general-glossary:ownership,,Related,,editorial,low,not yet reviewed

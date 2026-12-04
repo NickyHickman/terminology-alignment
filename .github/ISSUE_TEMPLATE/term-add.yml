@@ -1,0 +1,82 @@
+name: Add a term
+description: Propose a new term for the DTG glossary.
+title: "[Add term] "
+labels: ["terminology", "term-add"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a new term. Please read [the method](https://github.com/NickyHickman/terminology-alignment/blob/main/method.md) first.
+        Not sure yet? Start a Discussion in the [Terminology category](https://github.com/trustoverip/dtgwg-general/discussions/categories/terminology).
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The term as it would appear in the glossary.
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Proposed definition
+      description: One or two sentences. Add a usage note or example if it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is needed
+      description: What gap does it fill? Where would it be used?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - DTG-wide
+        - One layer or one task force
+        - Beyond DTG (belongs in the ToIP Main Glossary)
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Proposed owner
+      description: The group that would define and maintain it.
+      options:
+        - Credentials TF
+        - Trust Task Protocols TF
+        - ZKP TF
+        - VTI editors
+        - HTX TF
+        - Risk Assessment & Harms Prevention TF
+        - R-Cards TF
+        - Agent Names TF
+        - Glossary editors (shared term)
+        - ToIP Main Glossary (Concepts and Terminology WG)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Where the term is used or defined today. Quote the words, and give a link (with a version or commit if you can).
+    validations:
+      required: false
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the [register](https://github.com/trustoverip/dtgwg-general/blob/main/terminology/register.csv) for the same word or the same idea.
+        - label: I searched the [ToIP Main Glossary](https://glossary.trustoverip.org) and the [eSSIF-Lab patterns](https://essif-lab.github.io/framework/docs/essifLab-pattern-list).
+  - type: textarea
+    id: related
+    attributes:
+      label: Related or clashing terms
+      description: Terms that are close in meaning, or the same word used with another meaning.
+    validations:
+      required: false
